@@ -64,7 +64,7 @@
       <div><b>500 to 600</b>units ahead of you is where it comes back, up to 50 beyond the edge of the picture</div>
       <div><b>10 a second</b>is the most that are moved, unless the level's script sets other limits</div>
     </div>
-    <p style="margin-top:32px">Only its place and direction change, so it is the same ship with the same damage. Levels can also send in real new waves once enough ships are gone. In the source: <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/ai/aiMoveFreeRoaming.cpp#L1263">RS_roamChaseTarget</a> and <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/ai/aiAttackWave.cpp#L61">RS_attackWaveMemberGone</a>.</p>
+    <p style="margin-top:32px">Only its place and direction change, so it is the same ship with the same damage. Levels can also send in real new waves once enough ships are gone. In the source: <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/ai/aiMoveFreeRoaming.cpp#L1268">RS_roamChaseTarget</a> and <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/ai/aiAttackWave.cpp#L61">RS_attackWaveMemberGone</a>.</p>
     <p style="margin-top:12px;font-size:14px">The map above follows these rules. Its speeds, turning and field of view are examples.</p>
   </div>
 </section>
@@ -76,17 +76,17 @@
       <div>
         <h3>An enemy lands on your tail</h3>
         <p>A level can set a chance for this. When it comes up, a ship that nobody sees is put 100 units right behind you, at exactly your speed. It never happens while you look out of the cockpit.</p>
-        <p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/ai/aiMain.cpp#L536">RS_aiSharedUpdate</a></p>
+        <p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/ai/aiMain.cpp#L539">RS_aiSharedUpdate</a></p>
       </div>
       <div>
         <h3>Soldiers catch up unseen</h3>
         <p>Enemies on foot who drop out of view can be put down 20 units in front of the camera, just past the left or right edge. Some levels never do it, among them Hoth, Dagobah and the Sarlacc pit.</p>
-        <p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/ai/aiBot.cpp#L571">RS_botMoveNearPlayer</a></p>
+        <p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/ai/aiBot.cpp#L576">RS_botMoveNearPlayer</a></p>
       </div>
       <div>
         <h3>Wingmen let you down on purpose</h3>
         <p>In space, when an enemy has been behind you for half a second, the game rolls a die. About seven times in ten a wingman drops back to cover you. Otherwise nobody comes, and they don't try again for five seconds.</p>
-        <p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/ai/aiMain.cpp#L118">RS_wingmenUpdateCover</a></p>
+        <p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/ai/aiMain.cpp#L119">RS_wingmenUpdateCover</a></p>
       </div>
     </div>
   </div>

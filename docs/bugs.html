@@ -45,9 +45,9 @@
   <div class="in">
     <header><h2>Missions and prizes</h2></header>
     <ul class="bugs">
-      <li><h3>A co-op prize nobody can win</h3><div><p>The Slave I is meant for ace medals in all co-op missions. The check starts counting at gold and can only go down, so it never sees that everything is an ace.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/main/gameSettings.cpp#L317">RS_saveCheckRewards</a></p></div></li>
-      <li><h3>Training opens a mission on Endor</h3><div><p>Finish training with a medal for the first time and the game looks for rewards. By mistake the search also matches an empty line in the list of missions, and the entry on that line is Luke&#39;s first mission on Endor. It should only open much later. This one is easy to try with a new profile.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/main/gameSettings.cpp#L234">RS_saveCheckRewards</a></p></div></li>
-      <li><h3>Walker battles count as a race</h3><div><p>In the versus records, wins and losses in the two levels with walkers are added to those of the race on Tatooine.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/menus/frontendCore_OrthoStateManager.cpp#L3400">RS_countVersusResult</a></p></div></li>
+      <li><h3>A co-op prize nobody can win</h3><div><p>The Slave I is meant for ace medals in all co-op missions. The check starts counting at gold and can only go down, so it never sees that everything is an ace.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/main/gameSettings.cpp#L317">RS_saveCheckRewards</a></p></div></li>
+      <li><h3>Training opens a mission on Endor</h3><div><p>Finish training with a medal for the first time and the game looks for rewards. By mistake the search also matches an empty line in the list of missions, and the entry on that line is Luke&#39;s first mission on Endor. It should only open much later. This one is easy to try with a new profile.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/main/gameSettings.cpp#L234">RS_saveCheckRewards</a></p></div></li>
+      <li><h3>Walker battles count as a race</h3><div><p>In the versus records, wins and losses in the two levels with walkers are added to those of the race on Tatooine.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/menus/frontendCore_OrthoStateManager.cpp#L3400">RS_countVersusResult</a></p></div></li>
     </ul>
   </div>
 </section>
@@ -56,8 +56,8 @@
   <div class="in">
     <header><h2>In battle</h2></header>
     <ul class="bugs">
-      <li><h3>Ewok catapults aim badly</h3><div><p>They try to throw at the place where the target will be. The sum leaves out which way the target is moving, so the lead is wrong for anything coming closer or walking away.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/ai/aiMath.cpp#L138">RS_getLeadPlace</a></p></div></li>
-      <li><h3>Too steep to jump from? Never</h3><div><p>When you slide down a slope on foot, the game checks whether the ground is flat enough to jump from. It passes 10 degrees to a function that wants radians, and the limit ends up below zero. Any ground will do.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/player/playerActorPhysics.cpp#L250">playerActorPhysics.cpp</a></p></div></li>
+      <li><h3>Ewok catapults aim badly</h3><div><p>They try to throw at the place where the target will be. The sum leaves out which way the target is moving, so the lead is wrong for anything coming closer or walking away.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/ai/aiMath.cpp#L140">RS_getLeadPlace</a></p></div></li>
+      <li><h3>Too steep to jump from? Never</h3><div><p>When you slide down a slope on foot, the game checks whether the ground is flat enough to jump from. It passes 10 degrees to a function that wants radians, and the limit ends up below zero. Any ground will do.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/player/playerActorPhysics.cpp#L250">playerActorPhysics.cpp</a></p></div></li>
     </ul>
   </div>
 </section>
@@ -66,9 +66,9 @@
   <div class="in">
     <header><h2>Sound</h2></header>
     <ul class="bugs">
-      <li><h3>One dead soldier silences the rest</h3><div><p>Rebel soldiers near you say something now and then. The search for one stops at the first dead soldier in the list, so everyone after him stays quiet.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/audio/audioVoice.cpp#L416">RS_speechUpdateChatter</a></p></div></li>
-      <li><h3>The land speeder stops the wrong engine</h3><div><p>Turning its engine on starts the sound for inside the cockpit. Turning it off stops the one for outside, which was never started.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/player_craft/playerCraftLandSpeeder.cpp#L622">RS_landspeederSetPlayerEngineEffect</a></p></div></li>
-      <li><h3>A typing mistake in a sound</h3><div><p>When a star destroyer&#39;s ion cannon is removed, the game stops the sound &ldquo;stardestoryer_ion_gun_motor&rdquo;. The one that plays is spelled &ldquo;stardestroyer&rdquo;, so it isn&#39;t the one that stops.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/vehicles/sd_ion_cannon.h#L13">RS_sdIonCannonRelease</a></p></div></li>
+      <li><h3>One dead soldier silences the rest</h3><div><p>Rebel soldiers near you say something now and then. The search for one stops at the first dead soldier in the list, so everyone after him stays quiet.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/audio/audioVoice.cpp#L417">RS_speechUpdateChatter</a></p></div></li>
+      <li><h3>The land speeder stops the wrong engine</h3><div><p>Turning its engine on starts the sound for inside the cockpit. Turning it off stops the one for outside, which was never started.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/player_craft/playerCraftLandSpeeder.cpp#L622">RS_landspeederSetPlayerEngineEffect</a></p></div></li>
+      <li><h3>A typing mistake in a sound</h3><div><p>When a star destroyer&#39;s ion cannon is removed, the game stops the sound &ldquo;stardestoryer_ion_gun_motor&rdquo;. The one that plays is spelled &ldquo;stardestroyer&rdquo;, so it isn&#39;t the one that stops.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/vehicles/sd_ion_cannon.h#L13">RS_sdIonCannonRelease</a></p></div></li>
     </ul>
   </div>
 </section>
@@ -77,8 +77,8 @@
   <div class="in">
     <header><h2>Effects</h2></header>
     <ul class="bugs">
-      <li><h3>Clouds fade the wrong way</h3><div><p>Wisps of cloud should fade out at the end of their way. They vanish at once instead, fade back in, and then they are gone. A &ldquo;1 minus&rdquo; is missing.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/sky/skyBasic.cpp#L1511">RS_fluffUpdateParticle</a></p></div></li>
-      <li><h3>Lights go out twice as fast</h3><div><p>The light of an effect moves along its fade twice in each frame, because the same step is in the code two times.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/effects/fxLights.cpp#L77">fxLights.cpp</a></p></div></li>
+      <li><h3>Clouds fade the wrong way</h3><div><p>Wisps of cloud should fade out at the end of their way. They vanish at once instead, fade back in, and then they are gone. A &ldquo;1 minus&rdquo; is missing.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/sky/skyBasic.cpp#L1519">RS_fluffUpdateParticle</a></p></div></li>
+      <li><h3>Lights go out twice as fast</h3><div><p>The light of an effect moves along its fade twice in each frame, because the same step is in the code two times.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/7058872/src/game/effects/fxLights.cpp#L77">fxLights.cpp</a></p></div></li>
     </ul>
   </div>
 </section>
