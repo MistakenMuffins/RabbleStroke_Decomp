@@ -23,7 +23,7 @@
   <a href="#matching">Matching</a>
   <a href="#build">Build</a>
   <a href="#docs">Docs</a>
-  <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp">GitHub</a>
+  <a href="https://github.com/MistakenMuffins/RabbleStroke_Decomp">GitHub</a>
 </nav>
 
 <main id="top">
@@ -31,7 +31,7 @@
   <h1>Rebel Strike, rebuilt from source</h1>
   <div>
     <p>A matching decompilation of <cite>Star Wars Rogue Squadron III: Rebel Strike</cite> for the GameCube. <span data-v="pct">100%</span> of the game's own C and C++ now compiles to the retail program, byte for byte.</p>
-    <div class="go"><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp">View the source</a><a href="#build">Build it yourself</a><a href="research.html">Research</a><a href="rogue-leader.html">Versus Rogue Leader</a></div>
+    <div class="go"><a href="https://github.com/MistakenMuffins/RabbleStroke_Decomp">View the source</a><a href="#build">Build it yourself</a><a href="research.html">Research</a><a href="rogue-leader.html">Versus Rogue Leader</a></div>
   </div>
 </div>
 
@@ -96,7 +96,7 @@
 }</code></pre>
     <div>
       <h2>Readable C++ that compiles to the same bytes</h2>
-      <p>This function from <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/src/game/ai/aiMain.cpp">aiMain.cpp</a> notices a player's button press, then gives the wingmen their orders. The compiler the game was built with, SN Systems' ProDG 3.9.3, turns it into exactly the instructions on the disc.</p>
+      <p>This function from <a href="https://github.com/MistakenMuffins/RabbleStroke_Decomp/blob/main/src/game/ai/aiMain.cpp">aiMain.cpp</a> notices a player's button press, then gives the wingmen their orders. The compiler the game was built with, SN Systems' ProDG 3.9.3, turns it into exactly the instructions on the disc.</p>
       <p>Class names such as <code>PLAYER</code> are the game's own. Most other names are ours, and what isn't understood yet is still called <code>fn_</code> plus its address. In some places the game doesn't show how something was written, so a part had to be made up to match.</p>
     </div>
   </div>
@@ -110,7 +110,7 @@
     </header>
     <div class="legend"><span><i class="k0"></i>No effect</span><span><i class="k1"></i>Instruction order</span><span><i class="k2"></i>Registers</span><span><i class="k3"></i>Different instructions</span></div>
     <div class="bars" id="bars"></div>
-    <p style="margin-top:22px">Ten of the 18 kinds that were tried; percentages are rounded. The rest, and what to do about them, are in the <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/matching_guide.md">matching guide</a>.</p>
+    <p style="margin-top:22px">Ten of the 18 kinds that were tried; percentages are rounded. The rest, and what to do about them, are in the <a href="https://github.com/MistakenMuffins/RabbleStroke_Decomp/blob/main/docs/matching_guide.md">matching guide</a>.</p>
   </div>
 </section>
 
@@ -123,7 +123,7 @@
     <div class="build">
       <div>
         <h3>Get the source and tools</h3>
-        <div class="cmd"><pre tabindex="0">git clone https://github.com/MistakenMuffins/RebelStrike_Decomp.git</pre><button type="button">Copy</button></div>
+        <div class="cmd"><pre tabindex="0">git clone https://github.com/MistakenMuffins/RabbleStroke_Decomp.git</pre><button type="button">Copy</button></div>
         <p>Unpack these into <code>tools/vendor/</code>:</p>
         <ul>
           <li><a href="https://github.com/encounter/gc-wii-binutils">gc-wii-binutils</a> 2.42-2, as <code>binutils/</code></li>
@@ -155,10 +155,10 @@
       <ul class="docs">
         <li><a href="research.html">Research</a>AI behavior, bugs, unused features, and the numbers of every ship</li>
         <li><a href="rogue-leader.html">Versus Rogue Leader</a>What changed between the two games, and whether the ships fly the same</li>
-        <li><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/folders.md">Folders</a>What each of the 35 source folders holds</li>
-        <li><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/source_files.md">Source files</a>Which of Factor 5's files each source is, and how sure that is</li>
-        <li><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/compiler.md">Compiler</a>The compiler, its flags and its habits</li>
-        <li><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/executable.md">Executable layout</a>Every section of both programs</li>
+        <li><a href="https://github.com/MistakenMuffins/RabbleStroke_Decomp/blob/main/docs/folders.md">Folders</a>What each of the 35 source folders holds</li>
+        <li><a href="https://github.com/MistakenMuffins/RabbleStroke_Decomp/blob/main/docs/source_files.md">Source files</a>Which of Factor 5's files each source is, and how sure that is</li>
+        <li><a href="https://github.com/MistakenMuffins/RabbleStroke_Decomp/blob/main/docs/compiler.md">Compiler</a>The compiler, its flags and its habits</li>
+        <li><a href="https://github.com/MistakenMuffins/RabbleStroke_Decomp/blob/main/docs/executable.md">Executable layout</a>Every section of both programs</li>
       </ul>
     </div>
     <div>
@@ -177,7 +177,7 @@
 <footer class="band">
   <h2>Rebel Strike decomp</h2>
   <p>A fan project, not affiliated with or approved by Lucasfilm, Disney, Nintendo or Factor 5. All names and trademarks belong to their owners.</p>
-  <p>Map data from <span data-v="date">2026-12-28</span>. <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp">Source on GitHub</a></p>
+  <p>Map data from <span data-v="date">2026-12-28</span>. <a href="https://github.com/MistakenMuffins/RabbleStroke_Decomp">Source on GitHub</a></p>
 </footer>
 
 <script>
@@ -235,7 +235,7 @@
   if (!window.site_data) about.textContent = "The map's data did not load.";
   else {
     const data = site_data, number = n => n.toLocaleString("en-US");
-    const source_url = "https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/src/game/";
+    const source_url = "https://github.com/MistakenMuffins/RabbleStroke_Decomp/blob/main/src/game/";
     const kinds = ["C or C++", "written by the compiler", "assembly in the original too", "not matched yet"];
     const values = {
       pct: data.pct, date: data.date, left: number(data.left[0]), functions: number(data.functions.length),
