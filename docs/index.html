@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebel Strike decomp</title>
+<meta name="description" content="A matching decompilation of Star Wars Rogue Squadron III: Rebel Strike for the GameCube. Explore every function of the game and build it from your own disc.">
+<meta property="og:title" content="Rebel Strike decomp">
+<meta property="og:description" content="The game's own C and C++ code, rebuilt byte for byte. Explore every function and build it from your own disc.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e65a30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2317191b'/%3E%3Cpath fill='%23dfe3e3' d='M4 4h14v9H4zM4 15h6v13H4zM20 4h8v5h-8zM12 23h16v5H12z'/%3E%3Cpath fill='%23e65a30' d='M20 11h8v10H12v-6h8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700&family=Saira:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="#top">Rebel Strike decomp</a>
+  <a href="#map">Map</a>
+  <a href="#matching">Matching</a>
+  <a href="#build">Build</a>
+  <a href="#docs">Docs</a>
+  <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp">GitHub</a>
+</nav>
+
+<main id="top">
+<div class="top">
+  <h1>Rebel Strike, rebuilt from source</h1>
+  <div>
+    <p>A matching decompilation of <cite>Star Wars Rogue Squadron III: Rebel Strike</cite> for the GameCube. <span data-v="pct">100%</span> of the game's own C and C++ now compiles to the retail program, byte for byte.</p>
+    <div class="go"><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp">View the source</a><a href="#build">Build it yourself</a><a href="research.html">Research</a><a href="rogue-leader.html">Versus Rogue Leader</a></div>
+  </div>
+</div>
+
+<section id="explore" aria-label="Map of the game's code">
+  <div id="map"><canvas aria-label="Every function of the game as a plate, sized by its bytes and grouped by source folder. The folder list and the search beside it give the same information."></canvas><div id="tip"></div></div>
+  <div id="panel">
+    <label for="find">Find a function<input id="find" type="search" placeholder="Try XWing or explosion" autocomplete="off" spellcheck="false"></label>
+    <label for="folder">Folder<select id="folder"></select></label>
+    <p id="about" aria-live="polite">The map needs JavaScript.</p>
+    <ul id="list"></ul>
+  </div>
+</section>
+<div class="key">
+  <span><i style="background:#dfe3e3"></i>C and C++, <span data-v="matched">92.81%</span></span>
+  <span><i style="background:#7f979f"></i>Written by the compiler, <span data-v="generated">6.83%</span></span>
+  <span><i style="background:#4a4f52"></i>Assembly in the original too, <span data-v="assembly">0.354%</span></span>
+  <span><i style="background:#e65a30"></i>Selected</span>
+  <span>One plate is one function, sized by bytes</span>
+</div>
+
+<section class="band hull">
+  <div class="in">
+    <header>
+      <h2>The game hides inside its own loader</h2>
+      <p>The console starts <code>main.dol</code>, the loader. Most of that file is a second program, compressed: the game itself. At startup it is unpacked, then paged in from the console's audio memory as it runs. The build recreates both.</p>
+    </header>
+    <div class="strips">
+      <div><p><code>main.dol</code>, 2,977,216 bytes: the loader and libraries, then the game, packed</p>
+        <div class="strip" style="width:47.2%"><div style="width:27.7%"><span class="wide">Loader</span></div><div class="p" style="width:72.3%">The game, packed</div></div></div>
+      <div><p><code>vm.dol</code>, 6,305,888 bytes once unpacked, drawn to the same scale</p>
+        <div class="strip"><div class="p" style="width:73.2%">Code of the game and its libraries</div><div style="width:26.8%">Tables, texts, constants</div></div></div>
+    </div>
+    <div class="facts">
+      <div><b data-v="functions">17,289</b>functions of the game rebuilt, in 714 source files and 37 pieces of original assembly</div>
+      <div><b>About 1,200</b>class names are still stored in the retail program. The source uses them as they are spelled there</div>
+      <div><b data-v="left">2,348</b>functions left out on purpose, mostly other companies' libraries. The build takes them from your disc</div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="matching">
+  <div class="in code">
+    <pre tabindex="0"><code>void RS_aiPlayerInfoUpdate(AIplayerInfo *info)
+{
+    PLAYER *player = player_manager-&gt;RS_getPlayer(info-&gt;player);
+    info-&gt;has_pressed = 0;
+    if (player) {
+        if (player-&gt;RS_getInput()-&gt;RS_getButton(16) != 0.0f) {
+            if (!info-&gt;is_pressed)
+                info-&gt;has_pressed = 1;
+            info-&gt;is_pressed = 1;
+        } else
+            info-&gt;is_pressed = 0;
+    }
+    info-&gt;is_followed = 0;
+    for (int i = 0; i &lt; 3; i++)
+        info-&gt;chaser_counts[i] = 0;
+    if (current_game-&gt;has_no_landscape)
+        RS_wingmenFireAndCover(info);
+    else
+        RS_wingmenShareOutPlaces(info);
+}</code></pre>
+    <div>
+      <h2>Readable C++ that compiles to the same bytes</h2>
+      <p>This function from <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/src/game/ai/aiMain.cpp">aiMain.cpp</a> notices a player's button press, then gives the wingmen their orders. The compiler the game was built with, SN Systems' ProDG 3.9.3, turns it into exactly the instructions on the disc.</p>
+      <p>Class names such as <code>PLAYER</code> are the game's own. Most other names are ours, and what isn't understood yet is still called <code>fn_</code> plus its address. In some places the game doesn't show how something was written, so a part had to be made up to match.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="in">
+    <header>
+      <h2>A harmless edit can change the program</h2>
+      <p>Why matching is hard: 11,897 small edits were tried on 1,433 functions that already matched. The bars show what each kind of edit did to the compiled result.</p>
+    </header>
+    <div class="legend"><span><i class="k0"></i>No effect</span><span><i class="k1"></i>Instruction order</span><span><i class="k2"></i>Registers</span><span><i class="k3"></i>Different instructions</span></div>
+    <div class="bars" id="bars"></div>
+    <p style="margin-top:22px">Ten of the 18 kinds that were tried; percentages are rounded. The rest, and what to do about them, are in the <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/matching_guide.md">matching guide</a>.</p>
+  </div>
+</section>
+
+<section class="band hull" id="build">
+  <div class="in">
+    <header>
+      <h2>Build it from your own disc</h2>
+      <p>No game files are included. You need Windows, Python 3 and a <code>.iso</code> or <code>.gcm</code> of the USA release (<code>GLRE64</code>, revision 0).</p>
+    </header>
+    <div class="build">
+      <div>
+        <h3>Get the source and tools</h3>
+        <div class="cmd"><pre tabindex="0">git clone https://github.com/MistakenMuffins/RebelStrike_Decomp.git</pre><button type="button">Copy</button></div>
+        <p>Unpack these into <code>tools/vendor/</code>:</p>
+        <ul>
+          <li><a href="https://github.com/encounter/gc-wii-binutils">gc-wii-binutils</a> 2.42-2, as <code>binutils/</code></li>
+          <li><a href="https://github.com/ninja-build/ninja">Ninja</a> 1.13.2, as <code>ninja/</code></li>
+          <li><a href="https://github.com/decompme/compilers">ProDG 3.9.3</a>, as <code>prodg_393/</code></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Extract, split, build</h3>
+        <div class="cmd"><pre tabindex="0">python tools/extract.py "path/to/your/disc.iso"</pre><button type="button">Copy</button></div>
+        <div class="cmd"><pre tabindex="0">python tools/split.py</pre><button type="button">Copy</button></div>
+        <div class="cmd"><pre tabindex="0">tools\vendor\ninja\ninja</pre><button type="button">Copy</button></div>
+        <p>The first build takes about a minute with 14 processors. It ends with <strong>OK, matches retail</strong>, or lists the first addresses that differ.</p>
+      </div>
+      <div>
+        <h3>Play it, or change it</h3>
+        <p><code>play.bat</code> starts your build in <a href="https://dolphin-emu.org">Dolphin</a>, even one that differs from retail. Your disc image is never changed.</p>
+        <p>To compare a source with the original after an edit:</p>
+        <div class="cmd"><pre tabindex="0">python tools/diff.py src/game/ai/aiMain.cpp</pre><button type="button">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="docs">
+  <div class="in two">
+    <div>
+      <h3>Read further</h3>
+      <ul class="docs">
+        <li><a href="research.html">Research</a>AI behavior, bugs, unused features, and the numbers of every ship</li>
+        <li><a href="rogue-leader.html">Versus Rogue Leader</a>What changed between the two games, and whether the ships fly the same</li>
+        <li><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/folders.md">Folders</a>What each of the 35 source folders holds</li>
+        <li><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/source_files.md">Source files</a>Which of Factor 5's files each source is, and how sure that is</li>
+        <li><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/compiler.md">Compiler</a>The compiler, its flags and its habits</li>
+        <li><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/docs/executable.md">Executable layout</a>Every section of both programs</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What this project is not</h3>
+      <ul class="docs">
+        <li><strong>Not a port.</strong> It builds the same GameCube program again.</li>
+        <li><strong>Not the game.</strong> There is no disc image, program file, model, texture, sound or music here.</li>
+        <li><strong>Not all under one license.</strong> The tools and documentation are MIT. The source reconstructed from the game is not, and its rights belong to the game's owners.</li>
+        <li><strong>Not alone.</strong> <a style="display:inline" href="https://github.com/TypingTurtle/red_three">Red Three</a> supplied the packed-image format and some function names. The <a style="display:inline" href="https://github.com/doldecomp">doldecomp</a> and <a style="display:inline" href="https://github.com/AxioDL/musyx">MusyX</a> decompilations helped with the libraries.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <h2>Rebel Strike decomp</h2>
+  <p>A fan project, not affiliated with or approved by Lucasfilm, Disney, Nintendo or Factor 5. All names and trademarks belong to their owners.</p>
+  <p>Map data from <span data-v="date">2026-12-28</span>. <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp">Source on GitHub</a></p>
+</footer>
+
+<script>
+{
+  // Bars of the matching guide, chapter 2: no effect, order, registers, other instructions.
+  const edits = [
+    ["Change a called function's return type", 84, 16, 0, 0],
+    ["Write a + b as b + a", 77, 0, 22, 0],
+    ["Write a * b as b * a", 57, 1, 39, 3],
+    ["Swap two declarations with values", 55, 9, 15, 21],
+    ["Write a < b as b > a", 38, 0, 36, 26],
+    ["Make a loop counter unsigned, or signed", 29, 0, 1, 71],
+    ["Swap two statements", 23, 24, 45, 9],
+    ["Fold a local that is used once into its use", 17, 3, 21, 59],
+    ["Keep a member that is read three times in a local", 7, 1, 0, 92],
+    ["Write if/else as \"set, then if\"", 0, 3, 2, 95],
+  ];
+  const bars = document.getElementById("bars");
+  for (const [name, ...shares] of edits) {
+    const row = document.createElement("div"), label = document.createElement("span"), bar = document.createElement("div");
+    row.className = "row";
+    label.textContent = name;
+    shares.forEach((share, k) => {
+      if (!share) return;
+      const part = document.createElement("i");
+      part.className = "k" + k;
+      part.style.flex = share + " 0 0";
+      part.title = share + "%";
+      if (share >= 9) part.textContent = share + "%";
+      bar.append(part);
+    });
+    row.append(label, bar);
+    bars.append(row);
+  }
+
+  for (const button of document.querySelectorAll(".cmd button")) {
+    button.onclick = async () => {
+      const pre = button.previousElementSibling;
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        button.textContent = "Copied";
+      } catch {
+        getSelection().selectAllChildren(pre);
+        button.textContent = "Selected";
+      }
+      setTimeout(() => button.textContent = "Copy", 1500);
+    };
+  }
+}
+</script>
+<script src="site_data.js"></script>
+<script>
+{
+  const about = document.getElementById("about");
+  if (!window.site_data) about.textContent = "The map's data did not load.";
+  else {
+    const data = site_data, number = n => n.toLocaleString("en-US");
+    const source_url = "https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/main/src/game/";
+    const kinds = ["C or C++", "written by the compiler", "assembly in the original too", "not matched yet"];
+    const values = {
+      pct: data.pct, date: data.date, left: number(data.left[0]), functions: number(data.functions.length),
+      matched: data.share.matched, generated: data.share.generated, assembly: data.share.assembly,
+    };
+    for (const el of document.querySelectorAll("[data-v]")) el.textContent = values[el.dataset.v];
+
+    // Folder > source > function, each with its size in bytes and, after layout, its place on the map.
+    const functions = data.functions.map(([name, address, size, file, kind]) => ({ name, address, size, file, kind, low: name.toLowerCase() }));
+    const files = data.files.map(([path, is_public]) => ({ path, is_public, folder: path.split("/")[0], size: 0, items: [] }));
+    const folders = new Map();
+    for (const f of functions) { files[f.file].items.push(f); files[f.file].size += f.size; }
+    for (const file of files) {
+      if (!folders.has(file.folder)) folders.set(file.folder, { name: file.folder, size: 0, count: 0, items: [] });
+      const folder = folders.get(file.folder);
+      folder.items.push(file); folder.size += file.size; folder.count += file.items.length;
+    }
+    const by_size = (a, b) => b.size - a.size, largest = functions.reduce((a, b) => b.size > a.size ? b : a);
+    const all_folders = [...folders.values()].sort(by_size);
+    for (const folder of all_folders) { folder.items.sort(by_size); for (const file of folder.items) file.items.sort(by_size); }
+
+    // Squarified treemap: gives each item (largest first) its x, y, w, h.
+    function squarify(items, x, y, w, h) {
+      let left = items.reduce((sum, item) => sum + item.size, 0), i = 0;
+      while (i < items.length) {
+        const side = Math.min(w, h), scale = left > 0 ? w * h / left : 0;
+        let end = i, sum = 0, best = Infinity;
+        while (end < items.length) {
+          const area = items[end].size * scale, next = sum + area, largest = items[i].size * scale;
+          const worst = Math.max(side * side * largest / (next * next), next * next / (side * side * area));
+          if (worst > best) break;
+          best = worst; sum = next; end++;
+        }
+        if (end === i) end = i + 1;
+        const thick = side > 0 ? sum / side : 0;
+        let offset = 0;
+        for (; i < end; i++) {
+          const item = items[i], length = thick > 0 ? item.size * scale / thick : 0;
+          if (w >= h) Object.assign(item, { x, y: y + offset, w: thick, h: length });
+          else Object.assign(item, { x: x + offset, y, w: length, h: thick });
+          offset += length; left -= item.size;
+        }
+        if (w >= h) { x += thick; w = Math.max(0, w - thick); } else { y += thick; h = Math.max(0, h - thick); }
+      }
+    }
+
+    const map = document.getElementById("map"), canvas = map.querySelector("canvas"), tip = document.getElementById("tip");
+    const find = document.getElementById("find"), select = document.getElementById("folder"), list = document.getElementById("list");
+    const context = canvas.getContext("2d"), hull = document.createElement("canvas");
+    // Plates differ a little in brightness, always the same way for the same function.
+    const shades = [
+      ["#eceeee", "#e4e7e7", "#dce0e1", "#d2d8d9", "#c8cfd1"],
+      ["#8ba2a9", "#7f979f", "#758d95"],
+      ["#4a4f52"],
+      ["#a9a9a9"],
+    ];
+    const paints = ["#ee6a40", "#e65a30", "#dc5028", "#e8623a"];
+    const shade = (list, f) => list[(f.address >> 2) * 2654435761 % 4294967296 % list.length];
+    let chosen = "player_craft", hits = null, hovered = null, ratio = 1;
+
+    function plate(c, f, color) {
+      const gap = Math.min(f.w, f.h) > 3 ? .7 : 0;
+      c.fillStyle = color;
+      c.fillRect(f.x, f.y, f.w - gap, f.h - gap);
+      if (f.w > 9 && f.h > 9) {
+        c.fillStyle = "rgba(255,255,255,.4)"; c.fillRect(f.x, f.y, f.w - gap, 1); c.fillRect(f.x, f.y, 1, f.h - gap);
+        c.fillStyle = "rgba(20,25,28,.2)"; c.fillRect(f.x, f.y + f.h - gap - 1, f.w - gap, 1); c.fillRect(f.x + f.w - gap - 1, f.y, 1, f.h - gap);
+      }
+    }
+    function layout() {
+      hovered = null; tip.style.display = "none";
+      const w = map.clientWidth, h = map.clientHeight;
+      ratio = Math.min(devicePixelRatio || 1, 2);
+      for (const c of [canvas, hull]) { c.width = Math.round(w * ratio); c.height = Math.round(h * ratio); }
+      squarify(all_folders, 0, 0, w, h);
+      const c = hull.getContext("2d");
+      c.setTransform(ratio, 0, 0, ratio, 0, 0);
+      c.fillStyle = "#17191b"; c.fillRect(0, 0, w, h);
+      for (const folder of all_folders) {
+        squarify(folder.items, folder.x + 1.5, folder.y + 1.5, Math.max(0, folder.w - 3), Math.max(0, folder.h - 3));
+        for (const file of folder.items) {
+          const seam = Math.min(file.w, file.h) > 8 ? 1 : 0;
+          c.fillStyle = "#59656a"; c.fillRect(file.x, file.y, file.w, file.h);
+          squarify(file.items, file.x, file.y, file.w - seam, file.h - seam);
+          for (const f of file.items) plate(c, f, shade(shades[f.kind], f));
+        }
+      }
+      draw();
+    }
+    function draw() {
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.drawImage(hull, 0, 0);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      if (hits) for (const f of hits) plate(context, f, shade(paints, f));
+      else for (const file of folders.get(chosen).items) for (const f of file.items) plate(context, f, shade(paints, f));
+      if (hovered) { context.strokeStyle = "#17191b"; context.lineWidth = 3; context.strokeRect(hovered.x, hovered.y, hovered.w, hovered.h); }
+      context.textBaseline = "middle";
+      for (const folder of all_folders) {
+        const size = Math.min(30, Math.max(15, Math.sqrt(folder.w * folder.h) / 7));
+        context.font = `700 ${size}px "Saira Extra Condensed","Arial Narrow",sans-serif`;
+        const name = folder.name.replace("_", " "), w = context.measureText(name).width + size * .6, h = size * 1.15;
+        if (w > folder.w - 8 || h > folder.h - 8) continue;
+        context.fillStyle = "#17191b"; context.fillRect(folder.x + 1.5, folder.y + 1.5, w, h);
+        context.fillStyle = "#f8f9f9"; context.fillText(name, folder.x + 1.5 + size * .3, folder.y + 2.5 + h / 2);
+      }
+      // The largest function is a plate as big as a folder, so it says what it is.
+      context.fillStyle = "#17191b";
+      context.font = '600 14px Saira,"Segoe UI",sans-serif';
+      const lines = ["One function:", largest.name, number(largest.size) + " bytes"];
+      if (Math.max(...lines.map(line => context.measureText(line).width)) < largest.w - 20 && largest.h > 120)
+        lines.forEach((line, i) => context.fillText(line, largest.x + 10, largest.y + largest.h - 56 + i * 20));
+    }
+
+    const inside = (item, x, y) => x >= item.x && x < item.x + item.w && y >= item.y && y < item.y + item.h;
+    function at(event) {
+      const box = canvas.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top;
+      const folder = all_folders.find(item => inside(item, x, y)), file = folder?.items.find(item => inside(item, x, y));
+      return { x, y, folder, f: file?.items.find(item => inside(item, x, y)) };
+    }
+    // Lets a long name break behind the class, not in the middle of a word.
+    const with_breaks = name => name.split(/(?<=[a-z0-9]__)(?=.)|(?<=[a-z])(?=[A-Z])/).flatMap((part, i) => i ? [document.createElement("wbr"), part] : [part]);
+    function show_list(items) {
+      list.replaceChildren(...items.map(f => {
+        const li = document.createElement("li"), name = document.createElement("b"), size = document.createElement("span"), where = document.createElement("small");
+        const file = files[f.file];
+        name.append(...with_breaks(f.name));
+        size.textContent = number(f.size) + " bytes";
+        if (file.is_public) {
+          const link = document.createElement("a");
+          link.href = source_url + file.path; link.textContent = file.path;
+          where.append(link);
+        } else where.textContent = file.path;
+        li.append(name, size, where);
+        return li;
+      }));
+    }
+    function show_folder(name) {
+      chosen = name; hits = null; find.value = ""; select.value = name;
+      const folder = folders.get(name);
+      about.textContent = `${data.folders[name] || ""}. ${number(folder.count)} functions, ${number(folder.size)} bytes. The largest:`;
+      show_list(folder.items.flatMap(file => file.items).sort(by_size).slice(0, 12));
+      draw();
+    }
+    find.oninput = () => {
+      const text = find.value.trim().toLowerCase();
+      if (!text) return show_folder(chosen);
+      hits = functions.filter(f => f.low.includes(text)).sort(by_size);
+      about.textContent = hits.length ? `${number(hits.length)} ${hits.length === 1 ? "function" : "functions"} with “${find.value.trim()}” in the name.${hits.length > 40 ? " The 40 largest:" : ""}` : `No function has “${find.value.trim()}” in its name.`;
+      show_list(hits.slice(0, 40));
+      draw();
+    };
+    for (const name of [...folders.keys()].sort()) select.add(new Option(name.replace("_", " "), name));
+    select.onchange = () => show_folder(select.value);
+    canvas.onpointermove = event => {
+      const { x, y, f } = at(event);
+      if (f !== hovered) { hovered = f; draw(); }
+      if (!f) { tip.style.display = "none"; return; }
+      const name = document.createElement("b");
+      name.append(...with_breaks(f.name));
+      tip.replaceChildren(name, `${number(f.size)} bytes at 0x${f.address.toString(16).toUpperCase()}, ${kinds[f.kind]}`, document.createElement("br"), files[f.file].path);
+      tip.style.display = "block";
+      const left = x + 16 + tip.offsetWidth > map.clientWidth ? x - tip.offsetWidth - 12 : x + 16;
+      const top = y + 16 + tip.offsetHeight > map.clientHeight ? y - tip.offsetHeight - 12 : y + 16;
+      tip.style.transform = `translate(${Math.max(4, left)}px,${Math.max(4, top)}px)`;
+    };
+    canvas.onpointerleave = () => { hovered = null; tip.style.display = "none"; draw(); };
+    canvas.onclick = event => { const { folder } = at(event); if (folder) show_folder(folder.name); };
+
+    layout();
+    show_folder(chosen);
+    const resized = new ResizeObserver(() => { if (Math.round(map.clientWidth * ratio) !== canvas.width || Math.round(map.clientHeight * ratio) !== canvas.height) layout(); });
+    resized.observe(map);
+    document.fonts?.load('700 20px "Saira Extra Condensed"').then(draw, () => {});
+    document.fonts?.load('600 14px Saira').then(draw, () => {});
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1201 @@
+# Decompiled code linked in place of the split assembly:
+#   <start> <end> <source> [rodata=<address>] [data=<address>] [bss=<address>] [sbss=<address>] [sdata=<address>] <compiler flags>
+# -Dname=other: builds another copy of the same function, which uses other names.
+# rodata, data, bss, sbss: where the file's constants, data and static variables sit in the game.
+# rodata=<address>,<address>,...: one for each constant, in the compiler's order, for a function whose constants another
+# function used first.
+80010B54 80010CD8 src/zlib/adler32.cpp -O3
+80010CD8 80011AC4 src/zlib/infblock.cpp rodata=80042E60 -O3
+80011AC4 8001230C src/zlib/infcodes.cpp rodata=80042F20 -O3
+8001230C 800126D8 src/zlib/inffast.cpp rodata=80042F54 -O3
+800126D8 80012F60 src/zlib/inflate.cpp rodata=80042F88 -O3
+80012F60 800137F0 src/zlib/inftrees.cpp rodata=80042FF8 data=80045028 sdata=800A0900 -O3
+800137F0 80013970 src/zlib/infutil.cpp data=80046128 -O3
+80013970 800139BC src/zlib/zutil.cpp rodata=800432D0 data=8004616C -O3
+800139BC 800147E0 src/game/animation/olema_Anim.cpp rodata=8004335C:11 -O3 -mps-float -ffast-math -mfast-cast joined
+800147E0 8001575C src/game/animation/olema_Anim_IK.cpp rodata=80043388:8 -O3 -mps-float -ffast-math -mfast-cast joined
+8001575C 80015820 src/game/main/programSettings.cpp rodata=800433C0 -O3 -mps-float -ffast-math -mfast-cast joined
+7F64FA04 7F6517E4 src/musyx/synthvoice.c mwcc=1.3.2 bss=8007CB38
+7F65633C 7F65864C src/musyx/inp_ctrl.c mwcc=2.0 bss=8007FF00 data=8004C330
+7F65F9F8 7F663308 src/musyx/synth.c mwcc=1.3.2 sdata2=800A3F10,800A3F14,800A3F18,800A3F1C,800A3F20,800A3F24,800A3F28,800A3F2C,800A3F30,800A3F38,800A3F40,800A3F48,800A3F4C bss=80096FC0
+7F60DDB0 7F60E0B8 src/divx/fn_7F60DDB0.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0
+80037C14 80037C60 src/divx/fn_80037C14.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0
+80037DBC 80037E1C src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037DBC
+80037E1C 80037E74 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037E1C
+80037EFC 80037F68 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037EFC
+7F6106AC 7F610A44 src/divx/fn_7F6106AC.cpp rodata=7F804698 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0
+7F61BE20 7F62378C src/asm/fn_7F61BE20.s
+7F624030 7F626E14 src/asm/fn_7F624030.s
+7F627F68 7F6281DC src/libm/e_atan2.cpp sdata=800A1590 -O2 -msafe-sda -G1024 -mstrict-align
+7F6281DC 7F628458 src/libm/e_exp.cpp sdata=800A15E8 sdata2=800A4008 -O2 -msafe-sda -G1024 -mstrict-align
+7F6287B0 7F628A40 src/libm/e_log.cpp sdata=800A1660 -O2 -msafe-sda -G1024 -mstrict-align -w
+7F628A40 7F629210 src/libm/e_pow.cpp sdata=800A16E8 sdata2=800A4048 -O2 -msafe-sda -G1024 -mstrict-align
+7F629210 7F629424 src/libm/e_sqrt.cpp -O2 -msafe-sda -G1024 -mstrict-align
+7F629424 7F629658 src/libm/s_atan.cpp sdata=800A17F8 sdata2=800A4078 -O2 -msafe-sda -G1024 -mstrict-align
+7F629658 7F629738 src/libm/s_cos.cpp sdata=800A1820 -O2 -msafe-sda -G1024 -mstrict-align
+7F629738 7F629774 src/libm/s_fabs.cpp -O2 -msafe-sda -G1024 -mstrict-align
+7F629774 7F6298D0 src/libm/s_floor.cpp sdata=800A1828 -O2 -msafe-sda -G1024 -mstrict-align
+7F6298D0 7F629988 src/libm/s_frexp.cpp sdata=800A1838 -O2 -msafe-sda -G1024 -mstrict-align
+7F629988 7F629A10 src/libm/s_ldexp.cpp sdata=800A1840 -O2 -msafe-sda -G1024 -mstrict-align
+7F629A10 7F629AF0 src/libm/s_sin.cpp sdata=800A1848 -O2 -msafe-sda -G1024 -mstrict-align
+7F629AF0 7F629D1C src/libm/ef_exp.cpp sdata=800A1850 sdata2=800A4110 -O2 -msafe-sda -G1024 -mstrict-align
+7F629D1C 7F629F9C src/libm/ef_log.cpp sdata=800A1898 -O2 -msafe-sda -G1024 -mstrict-align
+7F629F9C 7F62A690 src/libm/ef_pow.cpp sdata=800A18E0 sdata2=800A4128 -O2 -msafe-sda -G1024 -mstrict-align
+7F62A690 7F62A788 src/libm/ef_sqrt.cpp -O2 -msafe-sda -G1024 -mstrict-align
+7F62A788 7F62A998 src/libm/sf_atan.cpp sdata=800A1970 sdata2=800A4140 -O2 -msafe-sda -G1024 -mstrict-align
+7F62A998 7F62AA74 src/libm/sf_cos.cpp sdata=800A1984 -O2 -msafe-sda -G1024 -mstrict-align
+7F62AA74 7F62AA98 src/libm/sf_fabs.cpp -O2 -msafe-sda -G1024 -mstrict-align
+7F62AA98 7F62AB74 src/libm/sf_sin.cpp sdata=800A1988 -O2 -msafe-sda -G1024 -mstrict-align
+7F62AB74 7F62ABF4 src/libm/sf_tan.cpp sdata=800A198C -O2 -msafe-sda -G1024 -mstrict-align
+7F62ABF4 7F62AC18 src/libm/s_finite.cpp -O2 -msafe-sda -G1024 -mstrict-align
+7F62AC18 7F62AD6C src/libm/s_scalbn.cpp sdata=800A1990 -O2 -msafe-sda -G1024 -mstrict-align
+7F62AD6C 7F62AE88 src/libm/sf_scalbn.cpp sdata=800A19B0 -O2 -msafe-sda -G1024 -mstrict-align
+7F62AE88 7F62AF8C src/libm/sf_cbrt.cpp sdata=800A19C0 -O2 -msafe-sda -G1024 -mstrict-align
+7F62AF8C 7F62B080 src/libm/k_cos.cpp sdata=800A19D8 -O2 -msafe-sda -G1024 -mstrict-align
+7F62B080 7F62B12C src/libm/k_sin.cpp sdata=800A1A20 -O2 -msafe-sda -G1024 -mstrict-align
+7F62B12C 7F62B490 src/libm/e_rem_pio2.cpp sdata=800A1A58 sdata2=800A4190 -O2 -msafe-sda -G1024 -mstrict-align
+7F62B490 7F62B57C src/libm/kf_cos.cpp sdata=800A1AB0 -O2 -msafe-sda -G1024 -mstrict-align
+7F62B57C 7F62B628 src/libm/kf_sin.cpp sdata=800A1AD4 -O2 -msafe-sda -G1024 -mstrict-align
+7F62B628 7F62B83C src/libm/kf_tan.cpp sdata=800A1AF0 sdata2=800A4318 -O2 -msafe-sda -G1024 -mstrict-align
+7F62B83C 7F62BB8C src/libm/ef_rem_pio2.cpp sdata=800A1B10 sdata2=800A434C -O2 -msafe-sda -G1024 -mstrict-align
+7F62BB8C 7F62BBDC src/libm/s_copysign.cpp -O2 -msafe-sda -G1024 -mstrict-align
+7F62BBDC 7F62BC10 src/libm/sf_copysign.cpp -O2 -msafe-sda -G1024 -mstrict-align
+7F62BC10 7F62C498 src/libm/k_rem_pio2.cpp sdata=800A1B48 sdata2=800A46E8 -O2 -msafe-sda -G1024 -mstrict-align
+7F62C498 7F62CD1C src/libm/kf_rem_pio2.cpp sdata=800A1B88 sdata2=800A4738 -O2 -msafe-sda -G1024 -mstrict-align
+7F62CD1C 7F62CDE4 src/libm/sf_floor.cpp sdata=800A1BB0 -O2 -msafe-sda -G1024 -mstrict-align
+7F628458 7F6287B0 src/libm/e_fmod.cpp sdata2=800A4038 -O2 -msafe-sda -G1024 -mstrict-align
+7F658798 7F6587EC src/asm/fn_7F658798.s
+7F6587EC 7F6588C0 src/asm/fn_7F6587EC.s
+7F65B200 7F65B384 src/asm/fn_7F65B200.s
+7F65B384 7F65B890 src/asm/fn_7F65B384.s
+7F6669B8 7F6670A8 src/musyx/fn_7F6669B8.c mwcc=2.0 sdata2=800A3F80,800A3F88,800A3F90,800A3F6C,800A3F94,800A3F68,800A3F70,800A3F98,800A3F78 data=80050938
+80015820 80017BF0 src/asm/sn_debugger.s
+80017BF0 80018614 src/asm/sn_debugger_link.s
+80018614 800186E0 src/libsn/text_output.cpp -O2 -G0 joined
+800186E0 800186E8 src/asm/fn_800186E0.s
+800186E8 800186F0 src/libsn/fn_800186E8.cpp -O2 -G0
+800186F0 80018F20 src/libsn/file_reading.cpp -O2 -G0 joined
+800382C8 800382F8 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800382C8
+800382F8 8003833C src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800382F8
+8003833C 80038378 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_8003833C
+80038378 800383A0 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80038378
+800383A0 800383F0 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=_._13DivxPredictor
+800383F0 80038418 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800383F0
+80038418 80038444 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80038418
+80038444 8003846C src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80038444
+8003846C 800384B8 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_8003846C
+800384B8 80038514 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800384B8
+80038514 80038564 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=_._14DivxCodeTables
+80038564 800385C4 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80038564
+800385C4 80038640 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800385C4
+80038640 80038674 src/divx/vorbis_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80038640
+80038674 800386A0 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=__nw__FUiPv
+800386A0 800386E0 src/divx/vorbis_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=_._13VorbisDecoder
+800386E0 80038738 src/divx/vorbis_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800386E0
+80038738 8003878C src/divx/vorbis_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80038738
+8003878C 800387C0 src/divx/vorbis_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_8003878C
+800387C0 8003881C src/divx/vorbis_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800387C0
+8003881C 80038878 src/divx/vorbis_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_8003881C
+80038878 800388F4 src/divx/vorbis_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80038878
+800388F4 80038934 src/divx/fn_800388F4.cpp rodata=7F804728 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800388F4
+80038934 80038C28 src/game/data/dataManager_Boot.cpp rodata=8004401C:3 -O3 -mps-float -ffast-math -mfast-cast joined
+80038C28 80038C48 src/game/asm/fn_80038C28.s
+80038C48 80038C9C src/asm/fn_80038C48.s
+80038C9C 80038CF0 src/asm/fn_80038C9C.s
+80038CF0 80038D34 src/asm/fn_80038CF0.s
+80038D34 80038D74 src/asm/fn_80038D34.s
+80038D74 80038DC8 src/asm/fn_80038D74.s
+80038DC8 80038E10 src/asm/fn_80038DC8.s
+80038E10 80039038 src/game/asm/RS_jointMatrixFromQuat.s
+80039038 80039280 src/game/asm/RS_nodeMatrixFromQuat.s
+80039280 800392D8 src/game/asm/fn_80039280.s
+800392D8 80039CA4 src/game/asm/fn_800392D8.s
+80039CA4 8003A14C src/game/asm/fn_80039CA4.s
+8003A14C 8003A1AC src/game/asm/fn_8003A14C.s
+8003A1AC 8003A2B4 src/game/asm/fn_8003A1AC.s
+8003A2B4 8003A414 src/game/asm/fn_8003A2B4.s
+8003A414 8003A55C src/game/asm/fn_8003A414.s
+8003A55C 8003A69C src/game/asm/fn_8003A55C.s
+8003A69C 8003A6AC src/game/asm/fn_8003A69C.s
+8003A6AC 8003A6F8 src/game/asm/AnimProgramCall.s
+8003A6F8 8003A74C src/game/asm/AnimLibCallback.s
+8003A74C 8003A940 src/game/asm/AnimCurveEval.s
+8003A940 8003A950 src/asm/fn_8003A940.s
+8003A950 8003A988 src/game/asm/RS_drawMatricesStart.s
+8003A988 8003A9E4 src/game/asm/RS_drawMatricesFinish.s
+8003A9E4 8003B1D8 src/game/asm/RS_drawMatricesAddMixed.s
+8003B1D8 8003B8D8 src/game/asm/RS_meshMixMatrices.s
+8003B8D8 8003BA38 src/game/asm/RS_drawMatricesAdd.s
+8003BA38 8003BAAC src/asm/fn_8003BA38.s
+8003BAAC 8003BB14 src/asm/fn_8003BAAC.s
+8003BB14 8003BC20 src/asm/fn_8003BB14.s
+8003BC20 8003BD44 src/asm/fn_8003BC20.s
+8003BD44 8003C4A4 src/asm/fn_8003BD44.s
+8003C4A4 8003C5C4 src/game/asm/RS_rayHitsTriangle.s
+8003C5C4 8003C650 src/game/asm/RS_rayHitsTriangles16.s
+8003C650 8003C6DC src/game/asm/RS_rayHitsTriangles8.s
+8003C6DC 8003C7C8 src/game/asm/RS_rayHitsQuads16.s
+8003C7C8 8003C8B4 src/game/asm/RS_rayHitsQuads8.s
+8003C8B4 8003C9B0 src/game/asm/RS_rayHitsFan16.s
+8003C9B0 8003CAAC src/game/asm/RS_rayHitsFan8.s
+8003CAAC 8003CBE0 src/game/asm/RS_rayHitsStrip16.s
+8003CBE0 8003CD14 src/game/asm/RS_rayHitsStrip8.s
+8003CD14 8003CED0 src/game/asm/RS_rayHitsBatch.s
+8003CED0 8003D030 src/asm/fn_8003CED0.s
+8003D030 8003D190 src/asm/fn_8003D030.s
+8003D190 8003D264 src/asm/fn_8003D190.s
+8003D264 8003D28C src/asm/fn_8003D264.s
+8003D28C 8003D2D0 src/asm/fn_8003D28C.s
+8003D2D0 8003D3A4 src/asm/fn_8003D2D0.s
+8003D3A4 8003D3CC src/asm/fn_8003D3A4.s
+8003D3CC 8003D410 src/asm/fn_8003D3CC.s
+8003D410 8003D4C8 src/asm/RS_memClear.s
+8003D4C8 8003D4F8 src/asm/fn_8003D4C8.s
+8003D4F8 8003D55C src/asm/RS_stringCompareNoCase.s
+8003D55C 8003D678 src/asm/fn_8003D55C.s
+8003D678 8003D6A4 src/asm/RS_acos.s
+8003D6A4 8003D8A8 src/asm/fn_8003D6A4.s
+8003D8A8 8003DC38 src/asm/fn_8003D8A8.s
+8003DC38 8003DD68 src/asm/RS_sinCos.s
+8003DD68 8003DF3C src/asm/fn_8003DD68.s
+8003DF3C 8003E00C src/asm/RS_sin.s
+8003E00C 8003E0E0 src/asm/RS_cos.s
+8003E0E0 8003E108 src/asm/fn_8003E0E0.s
+8003E108 8003E1B4 src/asm/fn_8003E108.s
+8003E1B4 8003E1C8 src/asm/fn_8003E1B4.s
+8003E1C8 8003E210 src/asm/RS_remainder.s
+8003E210 8003E244 src/asm/RS_sqrt.s
+8003E244 8003E2BC src/asm/fn_8003E244.s
+8003E2BC 8003E33C src/asm/fn_8003E2BC.s
+8003E33C 8003E510 src/asm/fn_8003E33C.s
+8003E510 8003E67C src/asm/PSMTXQuat.s
+8003E67C 8003E69C src/asm/fn_8003E67C.s
+8003E69C 8003E6C4 src/asm/fn_8003E69C.s
+8003E6C4 8003E6EC src/asm/fn_8003E6C4.s
+8003E6EC 8003E710 src/asm/fn_8003E6EC.s
+8003E710 8003E7A0 src/asm/fn_8003E710.s
+8003E7A0 8003E7F4 src/asm/PSMTXMultVec.s
+8003E7F4 8003E8E0 src/asm/fn_8003E7F4.s
+8003E8E0 8003E934 src/asm/fn_8003E8E0.s
+8003E934 8003E978 src/asm/fn_8003E934.s
+8003E978 8003E9F8 src/asm/fn_8003E978.s
+8003E9F8 8003EAA0 src/asm/fn_8003E9F8.s
+8003EAA0 8003EB74 src/asm/fn_8003EAA0.s
+8003EB74 8003EBA8 src/asm/RS_vec3Cross.s
+8003EBA8 8003EC74 src/asm/PSMTXConcat.s
+8003EC74 8003ECC8 src/asm/fn_8003EC74.s
+8003ECC8 8003ED14 src/asm/RS_mtxScaleAxes.s
+8003ED14 8003ED60 src/asm/fn_8003ED14.s
+8003ED60 8003ED90 src/asm/RS_mtxTranslate.s
+8003ED90 8003EDB8 src/asm/fn_8003ED90.s
+8003EDB8 8003EE04 src/asm/RS_vec3Length.s
+8003EE04 8003EE74 src/asm/RS_vec3Normalize.s
+8003EE74 8003EEF8 src/asm/VecNormalize.s
+8003EEF8 8003EF24 src/asm/fn_8003EEF8.s
+8003EF24 8003EF50 src/asm/fn_8003EF24.s
+8003EF50 8003EFF8 src/asm/fn_8003EF50.s
+8003EFF8 8003F08C src/asm/fn_8003EFF8.s
+8003F08C 8003F0E4 src/game/asm/RS_viewContainsSphere.s
+8003F0E4 8003F178 src/game/asm/RS_sphereInView.s
+8003F178 8003F244 src/asm/fn_8003F178.s
+8003F244 8003F32C src/asm/fn_8003F244.s
+8003F32C 8003F4D8 src/game/asm/RS_rayHitsGrownBox.s
+8003F4D8 8003F6F4 src/game/asm/RS_rayHitsGrownTurnedBox.s
+8003F6F4 8003F804 src/asm/fn_8003F6F4.s
+8003F804 8003F8B4 src/asm/fn_8003F804.s
+8003F8B4 8003F934 src/asm/fn_8003F8B4.s
+8003F934 8003F98C src/asm/fn_8003F934.s
+8003F98C 8003F9A4 src/game/asm/RS_landscapeSetTransTweak.s
+8003F9A4 8003FA74 src/game/asm/RS_landscapeWriteBorderRow.s
+8003FA74 8003FB34 src/game/asm/RS_landscapeWriteHorizonRow.s
+8003FB34 8003FDD0 src/game/asm/RS_landscapeWriteMorphRow.s
+8003FDD0 800400D4 src/game/asm/RS_landscapeWriteMorphMiddleRow.s
+800400D4 800401E4 src/game/asm/RS_landscapeWaterWriteHorizonRow.s
+800401E4 800405A4 src/game/asm/RS_landscapeWaterWriteMorphRow.s
+800405A4 800409E4 src/game/asm/RS_landscapeWaterWriteMorphMiddleRow.s
+800409E4 80040DB4 src/game/asm/RS_landscapeWalkRow.s
+80040DB4 80040DC0 src/game/asm/laser_pass_limits.s
+80040DC0 80040E54 src/game/asm/RS_laserShotPassesPlace.s
+80040E54 80040E68 src/game/asm/laser_draw_numbers.s
+80040E68 800411C0 src/game/asm/RS_laserGroupMakeDisplayList.s
+800411C0 800411C8 src/asm/fn_800411C0.s
+800411C8 8004136C src/asm/fn_800411C8.s
+8004136C 800413E0 src/asm/Mtx43ToMtxScaled.s
+80018F20 800190D0 src/libsn/disc_emulation.cpp -O2 -G0 joined
+800190D0 800191AC src/asm/fn_800190D0.s
+800191AC 80019574 src/libsn/disc_emulation_2.cpp rodata=800433C8 -O2 -G0 joined
+80019574 800195BC src/runtime/__cvt_fp2unsigned.cpp rodata=800433E0 -O1 -G0
+800195BC 800195D8 src/asm/long_long.s
+800195D8 800196CC src/runtime/__va_arg.c mwcc=1.2.5n
+800196CC 800196D4 src/runtime/fn_800196CC.cpp -O2
+800196D4 800197AC src/runtime/fn_800196D4.cpp -O2
+800197AC 80019808 src/runtime/fn_800197AC.cpp -O2
+80019808 80019888 src/runtime/exit.cpp -O2
+80019888 800198C4 src/runtime/free.cpp rodata=8004346C -O2
+800198C4 80019900 src/runtime/calloc.cpp rodata=80043568 -O2
+80019900 800199A4 src/runtime/memcpy.cpp -O2 -w
+800199A4 80019A38 src/runtime/memset.cpp -O2 -w
+80019A38 80019AE0 src/runtime/fn_80019A38.cpp -O2 -w
+80019AE0 80019B3C src/runtime/fn_80019AE0.cpp -O2
+80019B3C 80019B88 src/runtime/fn_80019B3C.cpp -O2
+80019B88 80019C04 src/runtime/fn_80019B88.cpp data=80046794 -O2
+80019C04 8001A0EC src/runtime/fn_80019C04.cpp rodata=800435E8 bss=8006DE40 -O2 -w
+8001A0EC 8001B6DC src/runtime/vfprintf.cpp rodata=80043628:10 bss=8006DEE4 sdata=800A1358:2 -O2 -w joined
+8001B6DC 8001CAA4 src/runtime/vfprintf.cpp rodata=800436B8:6 bss=8006DF64 sdata=800A1360:2 -O2 -w -DINTEGER_ONLY joined
+8001CAA4 8001CAD4 src/runtime/locale.cpp -O2 joined
+8001CAD4 8001CC48 src/libm/s_floor.cpp rodata=80043778 -O2 -DFLOOR=floor
+8001CC48 8001CFA4 src/libm/e_fmod.cpp rodata=80043788 -O2 -DFMOD=fmod
+8001CFA4 8001D2A0 src/libm/e_log.cpp rodata=80043798 -O2 -DLOG=log -w
+8001D2A0 8001D3E8 src/libm/e_log10.cpp rodata=80043820 -O2 -w
+8001D3E8 8001D704 src/runtime/_mbtowc_r.cpp rodata=80043858 data=800467BC -O2 -w
+8001D704 8001D7C4 src/runtime/memchr.cpp -O2 -w
+8001D7C4 8001D830 src/runtime/strlen.cpp -O2 -w
+8001D830 8001D84C src/runtime/tolower.cpp -O2
+8001D84C 8001D880 src/runtime/vprintf.cpp -O2
+8001D880 8001E20C src/runtime/qsort.cpp -O2
+8001E20C 8001E29C src/runtime/memcmp.cpp -O2 -w
+8001E29C 8001E388 src/runtime/memmove.cpp -O2 -w
+8001E388 8001E468 src/runtime/strncmp.cpp -O2 -w
+8001E468 8001E534 src/runtime/strncpy.cpp -O2 -w
+8001E534 8001E5C4 src/runtime/__do_global_ctors.cpp -O2
+8001E5C4 8001E5FC src/runtime/__main.cpp bss=8006DFE4 -O2 -G0
+8001E5FC 8001E63C src/runtime/__ashldi3.cpp -O2
+8001E63C 8001EBB8 src/runtime/__divdi3.cpp sdata2=800A38F0 -O2 -msafe-sda -G1024
+8001EBB8 8001EBC0 src/asm/_exit.s
+8001EBC0 8001EC00 src/runtime/__lshrdi3.cpp -O2
+8001EC00 8001EC20 src/runtime/__pure_virtual.cpp -O2
+8001EC20 8001F104 src/runtime/__udivdi3.cpp sdata2=800A39F0 -O2 -msafe-sda -G1024
+8001F104 8001F59C src/runtime/__umoddi3.cpp sdata2=800A3AF0 -O2 -msafe-sda -G1024
+8001F59C 8001F5D0 src/runtime/type_info__dtor.cpp -O2 -frtti -fno-implement-inlines
+8001F5D0 8001F61C src/runtime/type_info__equals.cpp -O2 -frtti -fno-implement-inlines -w
+8001F61C 8001F640 src/runtime/__rtti_class.cpp -O2 -frtti -fno-implement-inlines
+8001F640 8001F660 src/runtime/__rtti_si.cpp -O2 -frtti -fno-implement-inlines
+8001F660 8001F67C src/runtime/__rtti_user.cpp -O2 -frtti -fno-implement-inlines
+8001F67C 8001F6B8 src/runtime/__user_type_info__dcast.cpp -O2 -frtti -fno-implement-inlines
+8001F6B8 8001F738 src/runtime/__si_type_info__dcast.cpp -O2 -frtti -fno-implement-inlines
+8001F738 8001F8DC src/runtime/__class_type_info__dcast.cpp -O2 -frtti -fno-implement-inlines
+8001F8DC 8001F968 src/runtime/__dynamic_cast.cpp -O2 -frtti -fno-implement-inlines
+8001F968 8001F978 src/runtime/__default_terminate.cpp -O2
+8001F978 8001F9A4 src/runtime/__terminate.cpp -O2 -G0
+8001F9A4 8001F9E4 src/runtime/__ashrdi3.cpp -O2
+8001F9E4 8001FF18 src/runtime/__moddi3.cpp sdata2=800A4770 -O2 -msafe-sda -G1024
+8001FF18 8001FF64 src/asm/_savegpr.s
+8001FF64 8001FFB0 src/asm/_restgpr.s
+8001FFB0 80020034 src/asm/asm_8001FFB0.s
+8002007C 800200A0 src/asm/asm_8002007C.s
+800200A0 800200C8 src/os/PPCDisableSpeculation.c mwcc=1.2.5n
+800200C8 800200D0 src/asm/fn_800200C8.s
+800200D0 800201F8 src/asm/fn_800200D0.s
+800201F8 800209DC src/os/OS.c mwcc=1.2.5n sbss=800A2228 sdata=800A1370 data=80046B20 bss=8006E000
+800209DC 80020A04 src/asm/OS.s
+80020A34 80020B28 src/asm/OS_2.s
+80020BBC 80021298 src/os/OSAlarm.c mwcc=1.2.5n sbss=800A2268
+80021298 800212E8 src/asm/fn_80021298.s
+800212E8 800215FC src/os/OSAlloc.c mwcc=1.2.5n sbss=800A2270 sdata=800A1380
+800215FC 8002161C src/os/OSArena.c mwcc=1.2.5n sbss=800A2280 sdata=800A1388
+8002161C 800218B0 src/os/OSAudioSystem.c mwcc=1.2.5n data=80047298
+800218B0 80021AF8 src/asm/OSCache.s
+80021AF8 80021B30 src/os/LCEnable.c mwcc=1.2.5n
+80021B30 80021BA0 src/asm/OSCache_2.s
+80021BA0 80021CF8 src/os/os_80021BA0.c mwcc=1.2.5n
+80021CF8 80021D18 src/asm/OSCache_3.s
+80021D18 80022004 src/os/OSCache.c mwcc=1.2.5n data=80047318
+80022004 800222B4 src/asm/OSContext.s
+800222B4 800222C0 src/os/fn_800222B4.c mwcc=1.2.5n
+800222C0 80022420 src/asm/OSContext_2.s
+80022420 80022444 src/os/fn_80022420.c mwcc=1.2.5n
+80022444 80022500 src/asm/fn_80022444.s
+80022500 800227A8 src/os/OSDumpContext.c mwcc=1.2.5n data=80047548
+800227A8 8002282C src/asm/fn_800227A8.s
+8002282C 80022874 src/os/fn_8002282C.c mwcc=1.2.5n data=800476FC
+80022874 80022F20 src/os/OSError.c mwcc=1.2.5n bss=8006E050 data=80047720 sdata=800A1390
+80022F20 80022F6C src/asm/asm_80022F20.s
+8002373C 8002378C src/asm/fn_8002373C.s
+8002378C 800237A4 src/os/fn_8002378C.c mwcc=1.2.5n
+80023B30 80023C48 src/asm/asm_80023B30.s
+80023C48 80023D60 src/os/fn_80023C48.c mwcc=1.2.5n
+80023FAC 80023FBC src/asm/fn_80023FAC.s
+80024328 800243AC src/os/fn_80024328.c mwcc=1.2.5n
+800243AC 8002441C src/asm/fn_800243AC.s
+80024AF8 80025808 src/os/os_80024AF8.c bss=8006E0C0 mwcc=1.2.5n
+80025930 80025950 src/asm/asm_80025930.s
+80025950 800259B4 src/os/fn_80025950.c mwcc=1.2.5n
+800259B4 80026C84 src/os/OSThread.c bss=8006E118 mwcc=1.2.5n
+80026C84 80026CA4 src/asm/asm_80026C84.s
+80026CA4 80027100 src/os/os_80026CA4.c mwcc=1.2.5n
+80027100 80027140 src/os/fn_80027100.c mwcc=1.2.5n
+80027140 80027198 src/os/fn_80027140.c mwcc=1.2.5n
+80027208 80027218 src/asm/fn_80027208.s
+80027284 80027D30 src/dvd/dvd_80027284.c data=80048E68 mwcc=1.2.5n
+80027D30 8002A65C src/dvd/dvd.c data=800492A0 bss=8006EE00 mwcc=1.2.5n
+8002A9EC 8002AAE4 src/dvd/fn_8002A9EC.c mwcc=1.2.5n
+8002AAE4 8002AB14 src/dvd/fn_8002AAE4.c mwcc=1.2.5n
+8002AD54 8002BB98 src/dvd/dvdlow.c mwcc=1.2.5n bss=8006EF28 sbss=800A2388 sdata=800A1420
+8002BB98 8002D90C src/vi/vi.c mwcc=1.2.5n data=80049A28 bss=8006EFF8 sdata=800A1428 sbss=800A23D0
+8002DB50 8002F51C src/pad/pad.c bss=8006F140 mwcc=1.2.5n
+8002F69C 8002F6EC src/dsp/fn_8002F69C.c mwcc=1.2.5n
+80032464 800324BC src/asm/fn_80032464.s
+800324BC 800326A0 src/ai/fn_800324BC.c mwcc=1.2.5n
+800326A0 8003407C src/exi/exi_800326A0.c mwcc=1.2.5n -schedule off
+80034650 80035EB0 src/si/si_80034650.c data=8004A1F8 bss=8006F250 mwcc=1.2.5n
+80036218 8003638C src/gba/GBAGetProcessStatus.c mwcc=1.2.5n
+8003638C 80037250 src/gba/gba_8003638C.c data=8004A3B8 mwcc=1.2.5n
+800379A8 800379F4 src/runtime/tinfo_classes.cpp rodata=800439BC -O2 -G0 -frtti only=__tf9type_info
+800379F4 80037A14 src/runtime/tinfo_classes.cpp -O2 -G0 -frtti only=_._16__user_type_info
+80037A14 80037A8C src/runtime/tinfo_classes.cpp rodata=800439BC,800439E4 -O2 -G0 -frtti only=__tf16__user_type_info
+80037A8C 80037AAC src/runtime/tinfo_classes.cpp -O2 -G0 -frtti only=_._14__si_type_info
+80037AAC 80037B50 src/runtime/tinfo_classes.cpp rodata=800439BC,800439E4,800439F8 -O2 -G0 -frtti only=__tf14__si_type_info
+80037B50 80037B70 src/runtime/tinfo_classes.cpp -O2 -G0 -frtti only=_._17__class_type_info
+80037B70 80037C14 src/runtime/tinfo_classes.cpp rodata=800439BC,800439E4,80043A0C -O2 -G0 -frtti only=__tf17__class_type_info
+80037C60 80037CAC src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=__nw__FUiR13DivxAllocator
+80037CAC 80037CEC src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=__dl__FPvR13DivxAllocator
+80037CEC 80037D14 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037CEC
+80037D14 80037D70 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037D14
+80037D70 80037DBC src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037D70
+80037E74 80037EB4 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037E74
+80037EB4 80037EFC src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037EB4
+80037F68 80037FA4 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037F68
+80037FA4 80037FEC src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80037FA4
+80037FEC 8003803C src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=_._14DivxMemoryPool
+8003803C 80038080 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_8003803C
+80038080 800380F8 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80038080
+800380F8 80038144 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800380F8
+80038144 800381A8 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_80038144
+800381A8 80038278 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=fn_800381A8
+80038278 800382C8 src/divx/divx_inline.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 only=_._16DivxVectorReader
+80003100 80003440 src/asm/start.s
+80004000 800040BC src/game/main/mainBoot.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+800040BC 800050C4 src/game/system/gsysMalloc.cpp rodata=80042050:2,80042000 -O3 -mps-float -ffast-math -mfast-cast joined
+800050C4 80005F48 src/dlmalloc/malloc.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+80005F48 80005F70 src/game/system/fn_80005F48.cpp -O3 -mps-float -ffast-math -mfast-cast static_init=fn_80005F48
+80005F70 80005FBC src/dlmalloc/malloc_usable_size.cpp -O3 -mps-float -ffast-math -mfast-cast
+80005FBC 80006320 src/game/system/heaps.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+80006320 8000634C src/game/system/fn_80005F48.cpp -O3 -mps-float -ffast-math -mfast-cast static_init=fn_80005F48 only=_GLOBAL_.I.all_heaps
+8000634C 80008904 src/game/system/gsysVM.cpp rodata=800420F4:12,800420AC,800423B8:8,800423B0,80042578:3 -O3 -mps-float -ffast-math -mfast-cast joined
+80008904 80008D1C src/game/system/consoleReset.cpp rodata=800425E8 -O3 -mps-float -ffast-math -mfast-cast joined
+80008D1C 80009070 src/game/graphics/gx_BreakpointQueue.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+80009070 8000A2D4 src/game/graphics/gx_FrameQueue.cpp rodata=80042618,80042670:20,80042608,80042620:2,800426E0:8 -O3 -mps-float -ffast-math -mfast-cast joined
+8000A2D4 8000ABB4 src/game/graphics/gx_FlipperMemory.cpp -O2 -mps-float -ffast-math -mfast-cast joined
+8000ABB4 8000B160 src/game/graphics/gx_FrameBufferVisibility.cpp rodata=80042708:6 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+8000B160 8000B4A4 src/game/graphics/gx_DepthPicture.cpp rodata=80042728 -O3 -mps-float -ffast-math -mfast-cast joined
+8000B4A4 8000D85C src/game/audio/audio_Stream.cpp rodata=80042730,80042778 sbss=800A1C54:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+8000D85C 80010020 src/game/audio/audioVoice.cpp rodata=800428B8:8,80042920:4,800428F8,80042A7C:6,80042B6C,80042B74:18 sbss=800A1C5C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+80010020 80010B54 src/game/audio/audio_VSmp.cpp rodata=80042E44 sbss=800A1C74:2 -O3 -mps-float -ffast-math -mfast-cast -fno-implement-inlines -frtti joined
+7F200000 7F200D9C src/game/main/main.cpp rodata=7F68700C:34 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F200D9C 7F200E78 src/game/system/gsysDebug.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F200E78 7F201280 src/game/system/gsysDebugFont.cpp rodata=7F687270:3,7F6872A0:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F201280 7F20192C src/game/system/gsysDiskIO.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F20192C 7F202520 src/game/system/controllers.cpp rodata=7F6872D8:16,7F687358:8,7F687338:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F202520 7F203BE8 src/game/system/gsysResource.cpp rodata=7F6873A4:5,7F687398:2,7F687520:8,7F6876EC:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F203BE8 7F20408C src/game/system/stringTools.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F20408C 7F206B74 src/game/system/gsysStream.cpp rodata=7F6878F0:2,7F6879A4,7F6879A0 -O3 -mps-float -ffast-math -mfast-cast joined=placed static_init=RS_ioStaticInit
+7F206B74 7F2071E4 src/game/system/gsysThreads.cpp rodata=7F6879BC:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F2071E4 7F207328 src/game/math/f5math.cpp rodata=7F6879C8:3 -O3 -mps-float -ffast-math -mfast-cast joined=part static_init=RS_vec3StaticInit
+7F207328 7F2074C8 src/game/math/matrix_rotation.cpp rodata=7F687C8C,7F6879FC:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F2074C8 7F207C54 src/game/math/f5math.cpp rodata=7F687A08:10 -O3 -mps-float -ffast-math -mfast-cast joined=part static_init=RS_vec3StaticInit
+7F207C54 7F207DC8 src/game/math/look_at.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F207DC8 7F20B578 src/game/math/f5math.cpp rodata=7F687A34:31,7F687AC8:16,7F687B14:37,7F687BB0:18,7F687C00:5 -O3 -mps-float -ffast-math -mfast-cast joined=part static_init=RS_vec3StaticInit
+7F20B578 7F20B5F0 src/game/math/square_projection.cpp rodata=7F687C20:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F20B5F0 7F20B87C src/game/math/light_projections.cpp rodata=7F687C2C:8,7F687C54:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F20B87C 7F20BCEC src/game/math/f5math.cpp rodata=7F687C70:7 -O3 -mps-float -ffast-math -mfast-cast joined=part static_init=RS_vec3StaticInit
+7F20BCEC 7F20CABC src/game/math/f5math_Frustum.cpp rodata=7F687C9C:3,7F687C98,7F687CA8:11 -O3 -mps-float -ffast-math -mfast-cast joined
+7F20CABC 7F20D904 src/game/math/splineLine.cpp rodata=7F687CF0:3,7F687D00,7F687CFC,7F687D04:2,7F687CE8,7F687D0C:2,7F687CEC,7F687D18,7F687D14,7F687D1C:19 -O3 -mps-float -ffast-math -mfast-cast joined
+7F20D904 7F20F1B4 src/game/math/st.cpp rodata=7F687D78:17,7F687E20:4,7F687E34:2 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F20F1B4 7F20F4CC src/game/system/indexedList.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F20F4CC 7F20FFF0 src/game/main/gameHub.cpp rodata=7F687E3C:9,7F687E94,7F687E78:7,7F687ED0:4 -O3 -mps-float -ffast-math -mfast-cast joined
+7F20FFF0 7F212C70 src/game/objects/WObject.cpp rodata=7F687EE8:3,7F687F60:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_objectTableStaticInit
+7F212C70 7F213C00 src/game/collision/treeData.cpp rodata=7F687F78:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F213C00 7F2192C8 src/game/collision/collisionObjects.cpp rodata=7F687F8C:9,7F688010:6,7F688088:26,7F688104:3,7F688114:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F2192C8 7F21A95C src/game/collision/collisions_BoxTests.cpp rodata=7F688138:13 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_worldAxesStaticInit
+7F21A95C 7F21EF90 src/game/collision/collision_Landscape2.cpp rodata=7F68816C:5,7F688180:15,7F6881E4:9,7F688208:17,7F688298,7F688278:8 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F21EF90 7F21F454 src/game/collision/collision_Player.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F21F454 7F2202F8 src/game/collision/collision_Portal.cpp rodata=7F6882A0:9 -O3 -mps-float -ffast-math -mfast-cast joined
+7F2202F8 7F2227FC src/game/collision/collision_Tile.cpp rodata=7F6882C8:30 -O3 -mps-float -ffast-math -mfast-cast joined
+7F2227FC 7F223380 src/game/collision/collision_Vegetation.cpp rodata=7F688388:8 -O3 -mps-float -ffast-math -mfast-cast joined
+7F223380 7F223450 src/game/collision/gjkBox.cpp rodata=7F688430:2,7F688448 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F223450 7F2235A8 src/game/collision/gjkCone.cpp rodata=7F688468:2,7F688484:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2235A8 7F223720 src/game/collision/gjkCylinder.cpp rodata=7F6884A8:2,7F6884C8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F223720 7F22381C src/game/collision/gjkSphere.cpp rodata=7F6884E8:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F22381C 7F2293C4 src/game/models/opkg.cpp rodata=7F68856C:2,7F6885E4:4,7F688610:14,7F6885F4:2,7F688648,7F688650:14 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F2293C4 7F229788 src/game/models/opkg_Shadows.cpp rodata=7F68871C:11 -O3 -mps-float -ffast-math -mfast-cast joined
+7F229788 7F229F80 src/game/models/opkg_ShadowPool.cpp rodata=7F688748:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F229F80 7F22AC00 src/game/graphics/image.cpp rodata=7F688788:4,7F68879C,7F688768,7F688798,7F6887A8:3 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F22AC00 7F22DD40 src/game/vehicles/objAPC.cpp rodata=7F688908:6,7F688950:5,7F688980,7F68897C,7F688A6C:4,7F688AB4:6,7F688B58:2,7F688C0C:4,7F68892C:3,7F688A7C:3,7F688BE8:2,7F689C30,7F68888C,7F689C38:25,7F689D40:3,7F689D0C:2,7F689D78:2,7F689D24:2,7F689D9C,7F689DDC:2,7F689DB0:2,7F688924:2,7F688B54,7F689E40:11,7F689E84:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_apcSmokeStaticInit
+7F22DD40 7F231D04 src/game/vehicles/objATAT.cpp rodata=7F68A704:12,7F68A738:80,7F68A658,7F68A67C,7F68A668,7F68A698:5,7F68A928,7F68B478:3,7F68B4E8:4,7F68B4A0,7F68B524:5,7F68B6B4:6,7F68B6F0:5,7F68B70C,7F68B710:8 sdata=800A300C -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_atatStaticInit
+7F231D04 7F23218C src/game/vehicles/objATATGun.cpp rodata=7F68BA54:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F23218C 7F233C34 src/game/vehicles/objATPT.cpp rodata=7F68BE78:4,7F68BF68,7F68BFB0:5,7F68BE48:3,7F68BF70:4,7F68CA8C,7F68CAD4:9,7F68BFAC,7F68CB94:13 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F233C34 7F235CA8 src/game/vehicles/objATST.cpp rodata=7F68D118:18,7F68D19C:4,7F68DD74,7F68D0A8:7,7F68D164:3,7F68DCB4:2,7F68DC6C,7F68DCD0:7,7F68DD78:18 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F235CA8 7F236760 src/game/objects/objAudio.cpp rodata=7F68DDF0:20,7F68E03C:2,7F68DEE8,7F68E13C -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F236760 7F2379A0 src/game/vehicles/objAWing.cpp rodata=7F68EECC:3,7F68E2EC:8,7F68EE3C:7,7F68EED8:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2379A0 7F238520 src/game/objects/objBakuraMissileTower.cpp rodata=7F68F030:3,7F68F6C0:7,7F68F798:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F238520 7F23A780 src/game/objects/objBalloonCloth.cpp rodata=7F68F874:16,7F68F8B8:18,7F68FA94:2,7F68FB84 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F23A780 7F23ADCC src/game/characters/objBantha.cpp rodata=7F68FC04:3,7F690774,7F69075C,7F69077C:2,7F6907BC -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F23ADCC 7F23D544 src/game/objects/objBasicCable.cpp rodata=7F6907C0:11,7F690808:2,7F690814:10,7F690840:5,7F690858:2,7F690864:6,7F6907F4,7F690A6C:2,7F69083C,7F690898,7F690A88:4,7F690810,7F690A9C:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F23D544 7F23E330 src/game/characters/objBattleDroid.cpp rodata=7F690CB4:3,7F690BB8:10,7F6918E4:4,7F691978:10 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F23E330 7F23F440 src/game/vehicles/objBlockadeRunner.cpp rodata=7F6919A0:3,7F691A28,7F692390,7F69233C:4,7F6923B4:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F23F440 7F24537C src/game/characters/objBloke.cpp rodata=7F6926A8:2,7F6926DC:18,7F69283C:2,7F69284C,7F692844:2,7F692850:41,7F6929B0:2,7F692A18:2,7F692AA0:2,7F692B1C:2,7F692B7C:2,7F69282C,7F692950,7F692BC8,7F695F40:4,7F695FBC,7F695FA0:2,7F695FD0:3,7F696064,7F696004:4,7F69624C:3,7F69604C,7F696080:17,7F696324,7F69632C,7F696334:3,7F696344:9 sbss=800A1CAC:2 bss=7F821EFC:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_blokeStaticInit
+7F24537C 7F2454F0 src/game/characters/objBobaFett.cpp rodata=7F6963B0,7F696E14:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2454F0 7F246A6C src/game/vehicles/objBWing.cpp rodata=7F6970D8:4,7F697DF0:4,7F6970E8:15,7F697D50,7F697D08,7F697D60:6,7F697E00:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F246A6C 7F24716C src/game/characters/objC3PO.cpp rodata=7F697F34,7F698A5C:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F24716C 7F248678 src/game/vehicles/objCalamariCruiser.cpp rodata=7F698D8C:4,7F699B74:3,7F699BE4:3,7F699BBC:2,7F699C2C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F248678 7F248768 src/game/objects/objCapitalShip.cpp rodata=7F699DB0,7F699F14:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F248768 7F24DAEC src/game/characters/objCharacter.cpp rodata=7F69A014:13,7F69A050,7F69A048:2,7F69A054:5,7F69A068:24,7F69A270:22,7F69A3F4:4,7F69A438:34,7F69AD1C:3,7F69A3D8,7F69A404:2,7F69ABE4:3,7F69AD04:6,7F69AD2C,7F69AD38:21 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F24DAEC 7F24F2D0 src/game/characters/objCharacterEwokSuperset.cpp rodata=7F69ADE8,7F69C54C:2,7F69C5EC:2,7F69C694,7F69C580:2,7F69C608:4,7F69C6AC:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F24F2D0 7F25077C src/game/characters/objCharacterPickup.cpp rodata=7F69DBF8:45,7F69E22C:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F25077C 7F2516C0 src/game/characters/objCharacterType1.cpp rodata=7F69E910:18,7F69F094:3,7F69F12C:15 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2516C0 7F253BA0 src/game/characters/objCharacterType2.cpp rodata=7F69FE30:43,7F69FF0C:2,7F69FF08,7F69FF14,7F6A0B28:2,7F69FF18,7F6A08D8,7F6A09BC:6,7F6A0B04:3,7F6A0B1C:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F253BA0 7F25461C src/game/characters/objCharacterType2LightSaber.cpp rodata=7F6A0B50:13,7F6A0BCC:3,7F6A0C9C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F25461C 7F25A11C src/game/characters/objCharacterWeapon.cpp rodata=7F6A0EAC:6,7F6A0EEC:14,7F6A0FF8:16,7F6A112C:12,7F6A1160:10,7F6A11D0,7F6A11A0,7F6A11E8:70,7F6A0F50:2,7F6A0FA0:2,7F6A1044:8,7F6A11BC,7F6A27A8,7F6A27E4:5,7F6A28C4,7F6A2850:2,7F6A289C,7F6A28D4,7F6A2974,7F6A28F0:4,7F6A2874:2,7F6A2994:2,7F6A2A04:4,7F6A2BB8:8,7F6A2B80:8,7F6A2A74:3,7F6A2A80:3,7F6A2A98:5,7F6A2AD4:8,7F6A2B10:14,7F6A2B60:8,7F6A2BA0:6,7F6A2BD8:5,7F6A2C0C:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_characterWeaponsStaticInit
+7F25A11C 7F25B180 src/game/characters/objCharacterWeaponHarpoon.cpp rodata=7F6A2E00:5,7F6A2E44,7F6A2E14:2,7F6A3150:2,7F6A322C:4,7F6A32EC:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_harpoonStaticInit
+7F25B180 7F25C75C src/game/characters/objChewbacca.cpp rodata=7F6A3484,7F6A55CC,7F6A55B4,7F6A55D4:15,7F6A5838:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F25C75C 7F25D2B8 src/game/objects/objCloakingDevice.cpp rodata=7F6A6AB4:27,7F6A6A88:2,7F6A6DB4,7F6A6DAC -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F25D2B8 7F25DFE8 src/game/vehicles/objCloudCar.cpp rodata=7F6A7810:3,7F6A6EEC:8,7F6A7794:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F25DFE8 7F25ED14 src/game/objects/objDsDeflectorTower.cpp rodata=7F6A78A4:9,7F6A7938:8,7F6A7890,7F6A7910:2,7F6A7E9C:2,7F6A7E84,7F6A7E7C,7F6A7EB4:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F25ED14 7F260DB4 src/game/objects/objCoop_04_MawExtras.cpp rodata=7F6A8018:11,7F6A8288,7F6A8300:2,7F6A7FDC:3,7F6A7EE8,7F6A800C,7F6A805C:4,7F6A8164:5,7F6A829C:7,7F6A9684:2,7F6A96D0,7F6A96BC,7F6A9700:10,7F6A96D8:2,7F6A969C:2,7F6A97B8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F260DB4 7F263594 src/game/objects/objCoop_07_AcademyExtras.cpp rodata=7F6A98C8:7,7F6A99C0:5,7F6A9A24:3,7F6A97C8:7,7F6A9888:3,7F6A98E8:3,7F6A996C:3,7F6A99D4,7F6A9A04,7F6A9AD8,7F6A9B34:3,7F6AB6BC,7F6AB568:2,7F6AB5C8,7F6AB624,7F6AB670:2,7F6AB58C:2,7F6AB6DC:2,7F6AB550,7F6AB514,7F6AB5B0,7F6AB60C,7F6AB5E0:2,7F6AB640:2,7F6AB690:2,7F6AB7AC:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F263594 7F265DC0 src/game/objects/objCoop_08_BespinExtras.cpp rodata=7F6AB900:2,7F6AB92C:4,7F6AB940:5,7F6AB7F0:2,7F6AB8C0:3,7F6AB958:2,7F6ABD90:4,7F6ABE70:7,7F6AD4F0:19,7F6AD60C,7F6AD5DC,7F6AD654:2,7F6AD5C8,7F6AD628:2,7F6AD6B0:5,7F6AD5B4,7F6AD578,7F6AD704,7F6AD684:2,7F6AD5E4:2,7F6AD7F4:2,7F6AD804:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_bespinExtrasStaticInit
+7F265DC0 7F267D60 src/game/objects/objCoop_10_DS2Extras.cpp rodata=7F6AD820:35,7F6AD928:9,7F6AD810,7F6AD8EC:2,7F6AD94C:2,7F6AE454,7F6AE42C,7F6AE41C,7F6AE48C:3,7F6AE468:2,7F6AE434:2,7F6AE5C4:5 sbss=800A1CB4 bss=7F822578 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F267D60 7F26C0B8 src/game/vehicles/objCraft.cpp rodata=7F6AE748:6,7F6AE728:2,7F6AE774:4,7F6B136C:2,7F6B16A4,7F6B1510,7F6B13FC:5,7F6B14EC,7F6B1518:2,7F6B1594:3,7F6B161C:4,7F6B1724:4,7F6B16CC:2,7F6B1784:17 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F26C0B8 7F273084 src/game/vehicles/objCraftSelect.cpp rodata=7F6B3564,7F6B3408:36,7F6B3540:8,7F6B35A8:2,7F6B74D0:8,7F6B35B0,7F6B7498:4,7F6B71B0:17,7F6B7364:4,7F6B73F4:4,7F6B7334:2,7F6B73C4:2,7F6B744C:3,7F6B74F0:9 sbss=800A1CC8 bss=7F822584 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F273084 7F27428C src/game/objects/objCreditsScroller.cpp rodata=7F6B7A38:48,7F6BBDC4:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F27428C 7F2748C0 src/game/characters/objDagobahBird.cpp rodata=7F6BBE00:3,7F6BC324:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2748C0 7F274F54 src/game/characters/objDagobahSpider.cpp rodata=7F6BC458:3,7F6BC440,7F6BC470:2,7F6BCFD8,7F6BCFBC,7F6BCFE0:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F274F54 7F275824 src/game/characters/objDarthVadar.cpp rodata=7F6BD140:2,7F6BDD08,7F6BDCEC,7F6BDD10:2,7F6BDDA0:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F275824 7F2766D4 src/game/objects/objDebris.cpp rodata=7F6BDDD0:7,7F6BDDA8:2,7F6BE380,7F6BE3F4,7F6BE3B0,7F6BE39C,7F6BE3B8:4,7F6BE408:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_craftDebrisStaticInit
+7F2766D4 7F276F4C src/game/objects/objDecomposeBase.cpp rodata=7F6BE740:5,7F6BE8B4:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F276F4C 7F277180 src/game/objects/objDecomposeChild.cpp rodata=7F6BEA24:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F277180 7F279884 src/game/objects/objDoor.cpp rodata=7F6BEA40:4,7F6BEAC0,7F6BEAA8,7F6BEADC:4,7F6BEB34:2,7F6BEB64:8,7F6BEB3C:3,7F6BEB84:2,7F6BEBB8,7F6BEBD4:4,7F6BF1C8:8,7F6BF208:8,7F6BF290,7F6BF2DC,7F6BF27C,7F6BF2C0,7F6BF2F4:2,7F6BF2AC,7F6BF400,7F6BEBCC:2,7F6BF420,7F6BEB28:3,7F6BF43C:10 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_doorStaticInit
+7F279884 7F27B288 src/game/characters/objDroids.cpp rodata=7F6BF4D0,7F6BF4EC,7F6BF51C:7,7F6BF468:6,7F6BF4FC:2,7F6C0514:2,7F6C056C:2,7F6C0528:4,7F6C058C,7F6C05D4:4,7F6C063C:17 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F27B288 7F27BF08 src/game/objects/objDSTrashCompactor.cpp rodata=7F6C0FC8:7,7F6C12D0:2,7F6C127C:2,7F6C1354,7F6C1370:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F27BF08 7F27C140 src/game/objects/objDummy.cpp rodata=7F6C16B4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F27C140 7F27D264 src/game/objects/objE_02_HanExtras.cpp rodata=7F6C174C,7F6C176C:3,7F6C1778:10,7F6C17CC,7F6C17C8,7F6C17D0:3,7F6C1750,7F6C196C:2,7F6C199C:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F27D264 7F27DD38 src/game/objects/objElevatorPlatform.cpp rodata=7F6C1A04:2,7F6C1A38:9,7F6C19C0:3,7F6C1D4C:4,7F6C1E78 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F27DD38 7F2810CC src/game/objects/objEndorExtras.cpp rodata=7F6C1EC4,7F6C1EC8:20,7F6C1F28:3,7F6C1F9C:5,7F6C1FE4:5,7F6C201C,7F6C2038:4,7F6C209C:21,7F6C2164:3,7F6C1E88,7F6C1F48:3,7F6C1FF8:2,7F6C213C:2,7F6C282C:3,7F6C2894:4,7F6C2860:2,7F6C292C,7F6C1FDC:2,7F6C2034,7F6C2940:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2810CC 7F2813A4 src/game/characters/objEwok.cpp rodata=7F6C2958:4,7F6C34BC:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2813A4 7F282EFC src/game/objects/objFloatyForceObject.cpp rodata=7F6C3FD8:37,7F6C4348:24,7F6C4424:4,7F6C458C -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_floatyStaticInit
+7F282EFC 7F289388 src/game/objects/objFlock.cpp rodata=7F6C4590:59,7F6C46B8,7F6C46B4,7F6C46BC:3,7F6C46C8,7F6C4D68,7F6C4D58,7F6C4D84:2,7F6C4E84:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F289388 7F289928 src/game/characters/objGamorreanGuard.cpp rodata=7F6C4F80:2,7F6C5AE4,7F6C5AC4,7F6C5AEC:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F289928 7F28C1F8 src/game/objects/objGeneric.cpp rodata=7F6C5B20:2,7F6C5B6C:2,7F6C5C1C:2,7F6C5C38:61,7F6C60D0:11,7F6C5B74:7,7F6C60B8,7F6C6F88:3,7F6C6FE8:4,7F6C7118:2,7F6C7058:3,7F6C7178 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_genericObjectStaticInit
+7F28C1F8 7F28E3C4 src/game/characters/objHan.cpp rodata=7F6CBA60:2,7F6CB5DC:2,7F6CB614:8,7F6CB8A0:6,7F6CB82C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implicit-templates -fno-implement-inlines joined
+7F28E3C4 7F29478C src/game/vehicles/objHangarCrafts.cpp rodata=7F6CBB50:13,7F6CBB3C,7F6CBAB8:2,7F6D0108:4,7F6CBAD8:3,7F6D0118:4,7F6CBB14:2,7F6CFE44,7F6CFE80,7F6CFE54:2,7F6D00EC:2,7F6CFE94:32,7F6D0128:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F29478C 7F294B80 src/game/objects/objHangarStuff.cpp rodata=7F6D1674:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F294B80 7F2979F0 src/game/objects/objHothExtras.cpp rodata=7F6D1C90:4,7F6D1D30:2,7F6D1E60:4,7F6D1A60:4,7F6D1B40:4,7F6D1C38:4,7F6D1D38:6,7F6D1E30:2,7F6D1E70:3,7F6D3898:3,7F6D3950:3,7F6D380C,7F6D3854:2,7F6D38F4:3,7F6D38D0:2,7F6D39A0:2,7F6D392C:2,7F6D37F8,7F6D37BC,7F6D3884,7F6D3828:2,7F6D39E4:3,7F6D39F8:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2979F0 7F298018 src/game/vehicles/objImperialDrone.cpp rodata=7F6D3A48:6,7F6D4558:7,7F6D3B30,7F6D467C -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implicit-templates -fno-implement-inlines joined
+7F298018 7F29A5EC src/game/vehicles/objImperialEscortCarrier.cpp rodata=7F6D486C:5,7F6D4804:4,7F6D4880,7F6D4938,7F6D4A58,7F6D4B10,7F6D6140:3,7F6D61C0:3,7F6D6244:3,7F6D60DC:2,7F6D6190:2,7F6D6210:2,7F6D6294:2,7F6D6110:2,7F6D62DC,7F6D62F0:4,7F6D6308:2,7F6D6318:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F29A5EC 7F29C618 src/game/vehicles/objImperialLandingShip.cpp rodata=7F6D664C:21,7F6D670C:31,7F6D66B8:3,7F6D6788,7F6D6DA0:4,7F6D6E4C:10 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F29C618 7F29DFD8 src/game/characters/objImperialOfficer.cpp rodata=7F6D6F10:3,7F6D922C:2,7F6D9298,7F6D92F0,7F6D9260:2,7F6D92BC:2,7F6D9318:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F29DFD8 7F29E0F0 src/game/characters/objImperialScientist.cpp rodata=7F6D986C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F29E0F0 7F29F65C src/game/vehicles/objImperialShuttle.cpp rodata=7F6DA740:4,7F6D98F8:13,7F6DA658:8,7F6DA750:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F29F65C 7F29FD24 src/game/vehicles/objImperialShuttleGun.cpp rodata=7F6DB0B4:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F29FD24 7F2A0EF4 src/game/vehicles/objImperialSubmarine.cpp rodata=7F6DB1CC:4,7F6DB254:12,7F6DB1DC:5,7F6DB8C8:19,7F6DB92C:5,7F6DBA10:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_submarineStaticInit
+7F2A0EF4 7F2A1740 src/game/vehicles/objImperialTanker.cpp rodata=7F6DBAAC:4,7F6DBA64:3,7F6DBFF8:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2A1740 7F2A2A7C src/game/objects/objImperialTripodGun.cpp rodata=7F6DC198:8,7F6DC7C4:7,7F6DC918 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2A2A7C 7F2A31E0 src/game/characters/objInterrogatorDroid.cpp rodata=7F6DC960:3,7F6DCF48:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2A31E0 7F2A3C58 src/game/vehicles/objJSF.cpp rodata=7F6DDADC:3,7F6DD180:7,7F6DDA3C:4,7F6DDAE8:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2A3C58 7F2A4950 src/game/objects/objL_01_YavinExtras.cpp rodata=7F6DDBB0:8,7F6DE8A4:2,7F6DE8E0,7F6DE920,7F6DE960,7F6DE8BC:2,7F6DE8F8:2,7F6DE938:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2A4950 7F2A5794 src/game/objects/objL_03_RalltiirExtras.cpp rodata=7F6DEA9C:3,7F6DEA84,7F6DF3B8:2,7F6DF374:3,7F6DF404,7F6DF36C,7F6DF3DC:2,7F6DF458:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2A5794 7F2A9688 src/game/vehicles/objLander.cpp rodata=7F6DF4E4:8,7F6DF600:69,7F6DF844:3,7F6DF4AC:3,7F6DF5B0:3,7F6DF7E4:4,7F6E0EE8:3,7F6E0E84:2,7F6E0F78:5,7F6E0EB0:3,7F6E0F38:3,7F6DF780,7F6E0FFC:2,7F6E1008:3 sbss=800A1CCC:2 bss=7F822894:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2A9688 7F2A9EBC src/game/characters/objLando.cpp rodata=7F6E1800,7F6E2548:4 sdata2=800A3268 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2A9EBC 7F2AA44C src/game/vehicles/objLandSpeeder.cpp rodata=7F6E270C:5,7F6E2974,7F6E2964,7F6E29B8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2AA44C 7F2AC1AC src/game/characters/objLeia.cpp rodata=7F6E6AD8:2,7F6E66D4:2,7F6E6744:2,7F6E67F4,7F6E67EC,7F6E691C:2,7F6E684C,7F6E69B0:2,7F6E6790,7F6E6A44:2,7F6E68A4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implicit-templates -fno-implement-inlines joined=placed
+7F2AC1AC 7F2ADE48 src/game/characters/objLukeCharacter.cpp rodata=7F6E6C48,7F6EC85C:4,7F6EC9E8,7F6EC920,7F6ECA4C:2,7F6EC98C,7F6ECADC:14 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implicit-templates -fno-implement-inlines joined=placed
+7F2ADE48 7F2AF738 src/game/vehicles/objMilleniumFalcon.cpp rodata=7F6EE2E0:3,7F6ED2FC:8,7F6EE160:9,7F6EE2EC:11,7F6ED270 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2AF738 7F2AFEE8 src/game/vehicles/objMilleniumFalconGun.cpp rodata=7F6EE504:2,7F6EE874:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2AFEE8 7F2B051C src/game/vehicles/objMilleniumFalconMiniGun.cpp rodata=7F6EEC74:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2B051C 7F2B37E4 src/game/objects/objMultiPlayer.cpp rodata=7F6EED04:9,7F6EED28:2,7F6EED54:2,7F6EED60:14,7F6EEDE4:4,7F6EEE08:22,7F6EEDBC:2,7F6EEEA0:2,7F6F02F8:6,7F6F03BC:14,7F6F03F8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2B37E4 7F2B3984 src/game/objects/objNikto.cpp rodata=7F6F0588:2,7F6F1004:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2B3984 7F2B441C src/game/vehicles/objNSF.cpp rodata=7F6F1BBC:3,7F6F1244:8,7F6F1B1C:4,7F6F1BC8:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2B441C 7F2B6170 src/game/vehicles/objProbeDroid.cpp rodata=7F6F1CF8:17,7F6F1DAC,7F6F1D40:5,7F6F2A70,7F6F2AC0:8,7F6F2BA4:13 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_probedroidStaticInit
+7F2B6170 7F2B6504 src/game/characters/objQueequay.cpp rodata=7F6F2BD8:2,7F6F35B0,7F6F3694:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2B6504 7F2B7E68 src/game/objects/objRalltiirBomb.cpp rodata=7F6F37D8:17,7F6F3E28:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2B7E68 7F2B80B0 src/game/characters/objRebelAssaultTrooper.cpp rodata=7F6F496C:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2B80B0 7F2B8EE8 src/game/vehicles/objRebelCruiser.cpp rodata=7F6F4CC0:3,7F6F5718:2,7F6F5760:2,7F6F573C:2,7F6F5780:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2B8EE8 7F2B8FF0 src/game/characters/objRebelHothTrooper.cpp rodata=7F6F58EC:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2B8FF0 7F2B9848 src/game/characters/objRebelPilot.cpp rodata=7F6F5C3C:3,7F6F698C:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2B9848 7F2BA134 src/game/characters/objRebelSecurityTrooper.cpp rodata=7F6F69F8:2,7F6F7844:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2BA134 7F2BC43C src/game/vehicles/objRebelTransport.cpp rodata=7F6F7968:9,7F6F79F0:15,7F6F79A8:3,7F6F7F28,7F6F7908,7F6F78D8,7F6F78F0,7F6F7928,7F6F7918,7F6F7F30,7F6F78FC,7F6F7F38:36,7F6F8018:4,7F6F8098:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_rebelTransportStaticInit
+7F2BC43C 7F2BDFDC src/game/vehicles/objRepublicGunship.cpp rodata=7F6F82B0:6,7F6F8354:4,7F6F8350,7F6F83B4:2,7F6F8400:4,7F6F83FC,7F6F8448:2,7F6F8490:2,7F6F8268:3,7F6F8338,7F6F8474,7F6F9AE4:2,7F6F9B40,7F6F9A5C,7F6F9B10:2,7F6F9B5C:5,7F6F9A38,7F6F9A64:4,7F6F84D0 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2BDFDC 7F2BE4F8 src/game/vehicles/objSailBarge.cpp rodata=7F6F9C68,7F6FA3DC:6,7F6FA4E8:10 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2BE4F8 7F2BEA78 src/game/characters/objSarkli.cpp rodata=7F6FB374:2,7F6FB418,7F6FB3C0,7F6FB420:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2BEA78 7F2BEFF8 src/game/characters/objSarlaccPitMonster.cpp rodata=7F6FB984:2,7F6FBDA4:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2BEFF8 7F2BF2F0 src/game/objects/objScoutTrooper.cpp rodata=7F6FBE00:2,7F6FC87C:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2BF2F0 7F2BF744 src/game/objects/objSeekerBall.cpp rodata=7F6FCBB0:4,7F6FD238:3,7F6FD2D0:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2BF744 7F2C1E5C src/game/objects/objShieldGenerator.cpp rodata=7F6FD354:5,7F6FD3B0:22,7F6FD368:3,7F6FD810:2,7F6FD800,7F6FD7F8,7F6FD828 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2C1E5C 7F2C31B4 src/game/objects/objSimple.cpp rodata=7F6FD830:4,7F6FD860:2,7F6FD84C,7F6FDFBC:2,7F6FDFF0:2,7F6FDFD0:2,7F6FE01C:3,7F6FE078:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2C31B4 7F2C3E0C src/game/vehicles/objSkiff.cpp rodata=7F6FE350:4,7F6FE2D0,7F6FE310:3,7F6FEF58,7F6FF000:2,7F6FEF8C,7F6FF028:2,7F6FEF74,7F6FEF94:4,7F6FF09C:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2C3E0C 7F2C4818 src/game/vehicles/objSkyHopper.cpp rodata=7F6FFD9C:3,7F6FF420:6,7F6FFCD4:4,7F6FFDA8:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2C4818 7F2C5510 src/game/vehicles/objSlave.cpp rodata=7F700670:4,7F7000FC:8,7F700610:4,7F700680:9 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2C5510 7F2C6880 src/game/vehicles/objSnowSpeeder.cpp rodata=7F700954:7,7F70140C:13 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2C6880 7F2C7A1C src/game/characters/objSnowTrooper.cpp rodata=7F7017A8:7,7F701788:2,7F7017C4:2,7F70260C:16 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2C7A1C 7F2C96EC src/game/objects/objSpaceStation.cpp rodata=7F702DE0:9,7F702F34:4,7F702E04,7F702EF0:3,7F7037D8:11,7F7038AC:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines -fno-implicit-templates joined=placed
+7F2C96EC 7F2CB290 src/game/vehicles/objSpeederBike.cpp rodata=7F703B38:6,7F703B74:6,7F703A50:10,7F703B50,7F704B04,7F704B7C:2,7F704AF4,7F704B9C:9,7F704CF0:11 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2CB290 7F2CE990 src/game/vehicles/objStarDestroyer.cpp rodata=7F7055C8,7F7050A8:3,7F7050F4:2,7F7051C0:2,7F704F00:6,7F7050C8,7F70516C:3,7F7055D0,7F706DD0:2,7F706D28:2,7F706DF4:2,7F706D4C:7,7F706D18,7F706CC0,7F706D04,7F706E20:4,7F705520:6,7F7055E8:6,7F706EF8:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2CE990 7F2CFA54 src/game/objects/objStarWarsScroller.cpp rodata=7F7076D8:48,7F707808,7F707800:2,7F70780C:3,7F70797C:9,7F7079B0:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2CFA54 7F2CFDDC src/game/characters/objStormCommando.cpp rodata=7F7079C0:2,7F709174:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2CFDDC 7F2D0048 src/game/characters/objStormTrooper.cpp rodata=7F709458:2,7F709ED4:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2D0048 7F2D0468 src/game/characters/objStormTrooperPad.cpp rodata=7F70B95C:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2D0468 7F2D0A78 src/game/vehicles/objSwoopBike.cpp rodata=7F70BD34:6,7F70BFAC,7F70BF9C,7F70C024:2,7F70C0D4:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2D0A78 7F2D0BB8 src/game/objects/objDodonna.cpp rodata=7F70C298,7F70CCFC:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2D0BB8 7F2D23B8 src/game/characters/objTaunTaun.cpp rodata=7F70D084,7F70CDC4,7F70CFE0,7F70D01C:4,7F70CFFC,7F70EA74,7F70EA5C,7F70EA7C:19 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2D23B8 7F2D4534 src/game/objects/objTechUpgrade.cpp rodata=7F70EB98:4,7F70EBB0:5,7F70EC40:28,7F70EB70:2,7F70F8EC,7F70F860,7F70F908:2,7F70F84C,7F70F88C:7,7F70F868:2,7F70F92C:3,7F70FA90,7F70FAAC:8,7F70FAD8:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2D4534 7F2D5360 src/game/vehicles/objTieBomber.cpp rodata=7F70FB8C,7F70FB54:3,7F7104B8:13 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2D5360 7F2D6F88 src/game/vehicles/objTieFighter.cpp rodata=7F710CF4:9,7F710DA8:14,7F710CD8,7F710DEC:5,7F710E18:4,7F710C50:7,7F710CE8,7F711840:2,7F7118E4:2,7F7118CC:2,7F711900:12 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_tieFallStaticInit
+7F2D6F88 7F2D7E38 src/game/vehicles/objTieHunter.cpp rodata=7F711D4C:11,7F712C28:2,7F712C58:4,7F712D0C:2,7F712D38:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2D7E38 7F2D8A74 src/game/vehicles/objTieInterceptor.cpp rodata=7F713238:4,7F713BE8:6,7F713C80:2,7F713C68,7F713CA8:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2D8A74 7F2D921C src/game/vehicles/objTieVader.cpp rodata=7F71409C:4,7F7147E0:6,7F7148B0:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2D921C 7F2DE12C src/game/objects/objTowCable.cpp rodata=7F714B28:11,7F714B70:3,7F714B84:20,7F714C18:22,7F714CD0:11,7F715384:2,7F714B5C,7F714B7C,7F715314:4,7F71538C:4,7F714CCC,7F71539C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2DE12C 7F2DF0FC src/game/objects/objTree.cpp rodata=7F7153B8:34,7F7153A8,7F71580C:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2DF0FC 7F2E002C src/game/objects/objTripod.cpp rodata=7F71584C:6,7F715838,7F7161DC:2,7F716238:2,7F7161F8:3,7F716260:2,7F7162DC:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2E002C 7F2E598C src/game/characters/objTrooper.cpp rodata=7F7251B8,7F72529C:6,7F726B18:2,7F7254B0:4,7F726BA0:2,7F725878:3,7F726CD4:2,7F725A5C:4,7F726D74:2,7F725BD8:3,7F726DF0:2,7F725D94:3,7F72618C:9,7F727130:2,7F726758:3,7F7271C0:2,7F726924:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2E598C 7F2E5BFC src/game/characters/objTrooperWeapon.cpp rodata=7F727510:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2E5BFC 7F2E71AC src/game/objects/objTurret.cpp rodata=7F7277AC:2,7F727558:6,7F7277E8:7,7F727570:2,7F72781C:4,7F728054:2,7F728038:2,7F72807C:5,7F7280F0:19 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2E71AC 7F2E855C src/game/objects/objTurretDeathStar.cpp rodata=7F728268,7F728258,7F72832C:3,7F7281F8:5,7F728304:2,7F728DE8:3,7F728E44:3,7F728E20:2,7F728E84:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2E855C 7F2EA584 src/game/objects/objTurretTripod.cpp rodata=7F728FC0:9,7F729058:3,7F7290C4:9,7F728F7C:3,7F729044,7F72A200,7F72A23C,7F72A2B0,7F72A21C:2,7F72A25C:2,7F72A2CC:2,7F72A31C:3,7F72A284:2,7F72A2F4:2,7F72A35C:2,7F72A39C:2,7F72A3B4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2EA584 7F2EAD18 src/game/objects/objTurretWaterPlanet.cpp rodata=7F72A480:4,7F72A9D8:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2EAD18 7F2EAE2C src/game/objects/objTuskenRaider.cpp rodata=7F72AA48:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2EAE2C 7F2EAF0C src/game/objects/objTycho.cpp rodata=7F72B798 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2EAF0C 7F2EBA38 src/game/objects/objVolumetricFog.cpp rodata=7F72C2E0:27,7F72C740:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2EBA38 7F2ED164 src/game/objects/objW_04_Gas.cpp rodata=7F72C8A8:8,7F72C908:15,7F72CE74:3,7F72CEEC:3,7F72CF58:9 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2ED164 7F2EDB68 src/game/objects/objW_05_FondorShipyards.cpp rodata=7F72D448:9,7F72D76C:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2EDB68 7F2EEE10 src/game/vehicles/objWalker.cpp rodata=7F72D7C0:10,7F72D7F8:4,7F72DBB8:2,7F72DBA8,7F72DC18:10 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2EEE10 7F2EF204 src/game/characters/objWedge.cpp rodata=7F72E914:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2EF204 7F2EF50C src/game/objects/objWorldDummy.cpp rodata=7F72F04C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2EF50C 7F2F0854 src/game/vehicles/objXWing.cpp rodata=7F72FF20:4,7F72F234:12,7F72FE88:7,7F72FF30:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2F0854 7F2F0EF4 src/game/characters/objYoda.cpp rodata=7F7301A4,7F730C18,7F730CFC:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2F0EF4 7F2F2094 src/game/vehicles/objYWing.cpp rodata=7F731B14:3,7F730EEC:11,7F731A7C:8,7F731B20:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2F2094 7F2F246C src/game/objects/objCutsceneMovie.cpp rodata=7F731BE8:2,7F731BC8:2,7F731D54:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2F246C 7F2F3540 src/game/objects/objWaterfall.cpp rodata=7F731D98:2,7F731DF4:7,7F731DA0:4,7F731F5C:2 -O3 -mps-float -ffast-math -mfast-cast -fno-implement-inlines -frtti joined static_init=RS_waterfallsStaticInit
+7F2F3540 7F2F419C src/game/vehicles/objRudisCar.cpp rodata=7F7326BC:4,7F732150:7,7F732650:4,7F7326CC:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2F419C 7F2F75D4 src/game/objects/cloth.cpp rodata=7F732780:34,7F732844 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2F75D4 7F2F7F58 src/game/objects/clothManager.cpp rodata=7F732994 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2F7F58 7F2F85C4 src/game/vehicles/flaps.cpp rodata=7F732A2C,7F7329A8:5,7F732A3C:14 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2F85C4 7F2FB58C src/game/characters/legIK.cpp rodata=7F732A78:57,7F732C68,7F732C64,7F732C6C -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F2FB58C 7F2FCE6C src/game/objects/R3Object.cpp rodata=7F732C78,7F732CA0:8,7F732C90,7F732E0C:2,7F732E7C:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2FCE6C 7F2FD168 src/game/objects/towCableTarget.cpp rodata=7F732E88,7F732F14 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2FD168 7F2FD598 src/game/vehicles/wings.cpp rodata=7F732FA0:17 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2FD598 7F2FE1C0 src/game/weapons/wpnBasic.cpp rodata=7F733170,7F733164,7F733180:4,7F7331AC:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F2FE1C0 7F2FEA68 src/game/weapons/wpnPlayerBase.cpp rodata=7F7331C0,7F733310:2,7F73333C:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F2FEA68 7F300290 src/game/weapons/wpnBomb.cpp rodata=7F733348:2,7F733380:24,7F73370C:4,7F733740:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_bombsStaticInit
+7F300290 7F30072C src/game/weapons/wpnCtrlBomb.cpp rodata=7F7337D4:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F30072C 7F300E40 src/game/weapons/wpnBombCtrlPlayer.cpp rodata=7F7337F8:4,7F733918,7F733980 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F300E40 7F301B88 src/game/weapons/wpnGrenade.cpp rodata=7F733988:6,7F7339C4,7F7339B4,7F7339F8:3,7F733A1C:4,7F7339D4:2,7F733A2C,7F733DF8,7F733E60,7F733E14:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_grenadeStaticInit
+7F301B88 7F301F90 src/game/weapons/wpnCtrlGrenade.cpp rodata=7F733E78:5,7F733F24:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F301F90 7F3026D0 src/game/weapons/wpnPlayerGrenade.cpp rodata=7F733F40:6,7F734088,7F734178:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F3026D0 7F302E20 src/game/weapons/wpnPlayerIon.cpp rodata=7F734188:4,7F734258,7F734278,7F734288:9 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F302E20 7F306660 src/game/weapons/wpnLaser.cpp rodata=7F7342B8:32,7F734410:3,7F7343F8,7F7344A4,7F7344A8:12,7F734968:2,7F7348FC:3,7F73494C:2,7F734934,7F7349B0:2,7F734408:2,7F7349C0:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_laserStaticInit
+7F306660 7F306950 src/game/weapons/wpnLaserObject.cpp rodata=7F7349FC,7F734B98:2,7F734BBC -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F306950 7F307358 src/game/weapons/wpnCtrlLaser.cpp rodata=7F734BC0:5,7F734D20:2,7F734D54:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F307358 7F307FEC src/game/weapons/wpnPlayerLaser.cpp rodata=7F734D70:8,7F734E50:3,7F734ED4:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F307FEC 7F308FE4 src/game/weapons/wpnLightSaber.cpp rodata=7F734F34:2,7F734F40:27,7F735114:2,7F735144 -O3 -mps-float -ffast-math -mfast-cast -fno-implement-inlines -frtti joined static_init=RS_lightSaberStaticInit
+7F308FE4 7F30D188 src/game/weapons/wpnRocket.cpp rodata=7F735148:14,7F7351E8:8,7F7351DC,7F735208:9,7F73526C:21,7F7352C0:3,7F7351C8,7F7352D0:3,7F73522C:3,7F736390:6,7F736414:2,7F73647C,7F736450,7F736494:2,7F73643C,7F736458:2,7F7364BC:3,7F7363F4:2,7F7365C0:2,7F7365E8,7F7365F0:15 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F30D188 7F30DB98 src/game/weapons/wpnRocketCtrl.cpp rodata=7F736630:18,7F736784:2,7F7367F0:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F30DB98 7F30EE70 src/game/weapons/wpnRocketCtrlPlayer.cpp rodata=7F736810:8,7F7369A8:2,7F7369F0:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F30EE70 7F30F15C src/game/weapons/wpnPlayerShield.cpp rodata=7F736B30,7F736A10:3,7F736BC0 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F30F15C 7F310674 src/game/weapons/wpnStunGun.cpp rodata=7F736BC8:12,7F736D98:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_stunGunStaticInit
+7F310674 7F310910 src/game/weapons/wpnCtrlStunGun.cpp rodata=7F736E4C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F310910 7F31119C src/game/weapons/wpnPlayerStunGun.cpp rodata=7F736E68:8,7F736F60,7F736F7C:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F31119C 7F3115DC src/game/weapons/delayedShots.cpp rodata=7F736F98:12 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3115DC 7F312EE4 src/game/weapons/wpnSonicMine.cpp rodata=7F737028:14,7F7370A0:7,7F737018,7F737660:24,7F73771C:2,7F7377B8:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=WPNsonicMine__RS_staticInitFX
+7F312EE4 7F313058 src/game/weapons/wpnSettings.cpp rodata=7F7377D0:7,7F737894:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F313058 7F316154 src/game/main/game.cpp rodata=7F7378A0:366,7F73911C:7,7F738ED0,7F7391C0:7,7F738FF4:3,7F739114,7F73913C:2,7F739138,7F739144:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F316154 7F319AE4 src/game/main/gameSettings.cpp rodata=7F739318:4,7F7393F0:7,7F739278 -O3 -mps-float -ffast-math -mfast-cast joined
+7F319AE4 7F319F84 src/game/main/gameLives.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F319F84 7F322A44 src/game/levels/level.cpp rodata=7F7395FC:69,7F739A1C:36,7F739B18:12,7F73AD30:2,7F739AEC:3,7F73AA64:2,7F73AD38 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F322A44 7F322B90 src/game/levels/levelBonus.cpp rodata=7F73AFFC:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F322B90 7F322D00 src/game/levels/levelCamp.cpp rodata=7F73B218:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F322D00 7F322ED4 src/game/levels/levelCoop.cpp rodata=7F73B438:2,7F73B450,7F73B44C,7F73B454:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F322ED4 7F3232D4 src/game/levels/levelVersus.cpp rodata=7F73B46C:5,7F73C5F0:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3232D4 7F32422C src/game/levels/level_Frontend.cpp rodata=7F73C790:10,7F73C80D,7F73C824:13,7F73C7F0,7F73CA98:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-static-dtors -fno-implement-inlines joined=placed static_init=RS_frontendStaticInit
+7F32422C 7F3246A4 src/game/levels/level_B_01_DeathStarEscape.cpp rodata=7F73CAB8:20,7F73CC74:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3246A4 7F324ADC src/game/levels/level_B_02_Hoth.cpp rodata=7F73CD68:15,7F73CFB8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F324ADC 7F324EB0 src/game/levels/level_B_03_Bespin.cpp rodata=7F73CFE0:20,7F73D250:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F324EB0 7F325160 src/game/levels/level_B_04_Dagobah.cpp rodata=7F73D270:3,7F73D4A0:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F325160 7F3253B8 src/game/levels/level_B_05_SarlaccPit.cpp rodata=7F73D4D8,7F73D500,7F73D710:2,7F73D4E8:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3253B8 7F325A04 src/game/levels/level_B_06_Executor.cpp rodata=7F73D740:13,7F73D730,7F73DA1C:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F325A04 7F325C7C src/game/levels/level_B_07_Endurance.cpp rodata=7F73DA68:10,7F73DCA0:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F325C7C 7F326A60 src/game/levels/level_Training.cpp rodata=7F73DCD0:79,7F73E0A0:9 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F326A60 7F326FE8 src/game/levels/level_E_01_Luke.cpp rodata=7F73E0D8:19,7F73E368:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F326FE8 7F32771C src/game/levels/level_E_02_Han.cpp rodata=7F73E3A0:25,7F73E640:2,7F73E668:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32771C 7F3283E4 src/game/levels/level_L_01_Yavin.cpp rodata=7F73E680:37,7F73E758:18,7F73E724:4,7F73EA00:3,7F73EA40 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3283E4 7F328920 src/game/levels/level_L_02_Dantooine.cpp rodata=7F73EA48:11,7F73ECC8:2,7F73ECF4:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F328920 7F328DC8 src/game/levels/level_L_03_Ralltiir.cpp rodata=7F73ED10:2,7F73EF90:3,7F73EFD8:14 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F328DC8 7F329234 src/game/levels/level_L_04_Ralltiir_Part2.cpp rodata=7F73F010:22,7F73F298:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F329234 7F329DF8 src/game/levels/level_L_06_Hoth.cpp rodata=7F73F2C8:8,7F73F308:35,7F73F2F0,7F73F5F8:3,7F73F2FC:3,7F73F62C -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F329DF8 7F32A618 src/game/levels/level_W_01_Bakura.cpp rodata=7F73F640:8,7F73F680:14,7F73F66C,7F73F918:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32A618 7F32A9A8 src/game/levels/level_W_02_Ep2.cpp rodata=7F73F950:9,7F73FB88:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32A9A8 7F32B22C src/game/levels/level_W_03_Omega3and4.cpp rodata=7F73FBA8:7,7F73FC58:12,7F73FBDC:2,7F73FBD0,7F73FC08:3,7F73FEF0:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F32B22C 7F32B63C src/game/levels/level_W_04_Omega4.cpp rodata=7F73FF30:9,7F740168:2,7F740190:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32B63C 7F32BE54 src/game/levels/level_W_05_FondorShipyards.cpp rodata=7F7401B0:27,7F7404DC:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32BE54 7F32C3F0 src/game/levels/level_coop_01_DS1.cpp rodata=7F74052C:14,7F740520,7F7407C8:9 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32C3F0 7F32C5A8 src/game/levels/level_coop_02_Ison.cpp rodata=7F740818,7F740A28:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32C5A8 7F32C7C0 src/game/levels/level_coop_03_Hoth.cpp rodata=7F740A50:2,7F740C70:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32C7C0 7F32CA30 src/game/levels/level_coop_04_Maw.cpp rodata=7F740C98,7F740EA8:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32CA30 7F32D20C src/game/levels/level_Coop_05_Razor.cpp rodata=7F740EE0:13,7F740ED0,7F741178:3,7F7411FC:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32D20C 7F32D504 src/game/levels/level_coop_06_Kothlis.cpp rodata=7F741208:16,7F741458:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32D504 7F32D9BC src/game/levels/level_coop_07_Academy.cpp rodata=7F741488:21,7F7416F8:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32D9BC 7F32E054 src/game/levels/level_coop_08_Bespin.cpp rodata=7F741720:24,7F7419F0:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32E054 7F32E8F4 src/game/levels/level_coop_09_Endor.cpp rodata=7F741A40,7F741A54:7,7F741A70:14,7F741A30,7F741D18:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32E8F4 7F32ED38 src/game/levels/level_Coop_10_DS2.cpp rodata=7F741D64:12,7F741FD0:2,7F742000:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32ED38 7F32EEF8 src/game/levels/level_coop_11_FalconGunner.cpp rodata=7F742018:2,7F742248:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32EEF8 7F32F084 src/game/levels/level_coop_12_Asteroids.cpp rodata=7F742278,7F742490:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32F084 7F32F338 src/game/levels/level_coop_15_Endurance.cpp rodata=7F7424C4,7F742708:11 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32F338 7F32F554 src/game/levels/level_Vs_DOG_F_DeathStar2.cpp rodata=7F742758,7F742970:11 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32F554 7F32F6C0 src/game/levels/level_Vs_DOG_F_Asteroids.cpp rodata=7F7429B8,7F742BC8:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32F6C0 7F32F8A8 src/game/levels/level_vs_DOG_F_Bespin.cpp rodata=7F742BF0,7F742E00:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32F8A8 7F32FACC src/game/levels/level_vs_DOG_F_Hoth.cpp rodata=7F742E30:2,7F742F7C:2,7F743068:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32FACC 7F32FC58 src/game/levels/level_vs_DOG_F_Ison.cpp rodata=7F743078,7F7431BC:2,7F7432A8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32FC58 7F32FE1C src/game/levels/level_vs_DOG_F_EndorSpace.cpp rodata=7F7432B0,7F7433FC:2,7F7434EC -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32FE1C 7F32FFB4 src/game/levels/level_vs_RAC_F_DeathStarTrench.cpp rodata=7F7434F0,7F743708:2,7F743744:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F32FFB4 7F330358 src/game/levels/level_Vs_RAC_S_EndorSurface.cpp rodata=7F743750:4,7F7438C4:2,7F7439B8:11 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F330358 7F3304E4 src/game/levels/level_vs_RAC_S_Tatooine.cpp rodata=7F7439E8,7F743BF8:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3304E4 7F330674 src/game/levels/level_vs_RAM_F_Asteroids.cpp rodata=7F743C28,7F743E38:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F330674 7F330858 src/game/levels/level_vs_RAM_F_GasPlatform.cpp rodata=7F743E60,7F744078:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F330858 7F3309E0 src/game/levels/level_vs_RAM_F_DeathStar.cpp rodata=7F7440B0,7F7442C0:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3309E0 7F330C08 src/game/levels/level_vs_RAM_F_Hoth.cpp rodata=7F7442F0:2,7F744508:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F330C08 7F330E98 src/game/levels/level_vs_RAM_F_Kothlis.cpp rodata=7F744530:16,7F744780:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F330E98 7F3310A0 src/game/levels/level_Vs_RAM_S_Hoth.cpp rodata=7F7447A8:2,7F7449C0:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3310A0 7F33148C src/game/levels/level_Vs_RAM_W_Endor.cpp rodata=7F7449E8:11,7F744C38:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F33148C 7F331638 src/game/levels/level_vs_RAM_W_Tatooine.cpp rodata=7F744C70,7F744E80:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F331638 7F3317A4 src/game/levels/level_Vs_TAG_F_Asteroids.cpp rodata=7F744EB8,7F744FFC:2,7F7450EC -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3317A4 7F331910 src/game/levels/level_vs_TAG_F_Tatooine.cpp rodata=7F7450F0,7F745234:2,7F745324:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F331910 7F331B90 src/game/levels/level_vs_TAG_F_Academy.cpp rodata=7F745330:16,7F7454B4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F331B90 7F331E20 src/game/levels/level_vs_TAG_F_Kothlis.cpp rodata=7F7455A8:16,7F74572C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F331E20 7F331FD4 src/game/levels/level_vs_TAG_F_Maw.cpp rodata=7F745820,7F745964:2,7F745A50:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F331FD4 7F33219C src/game/levels/level_vs_TAG_S_Hoth.cpp rodata=7F745A58,7F745C68:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F33219C 7F3329B4 src/game/levels/level_Test.cpp rodata=7F745C90:5,7F66CE04,7F746384,7F746330,7F746324,7F746338:4,7F746464:11 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3329B4 7F332B20 src/game/levels/levelTestAchim.cpp rodata=7F746490,7F7465D4:2,7F7466BC -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F332B20 7F333308 src/game/levels/level_Test_E3_all.cpp rodata=7F746B6C:8,7F7466C0,7F746BE4:3,7F746E10:14 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F333308 7F335A98 src/game/levels/level_Hangar.cpp rodata=7F746EEC:13,7F747158:10,7F748768:2,7F748530:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F335A98 7F335DD0 src/game/levels/level_Hangar_Calamari.cpp rodata=7F748AD8,7F748AFC:2,7F748D30:2,7F748AE8:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F335DD0 7F336000 src/game/levels/level_Hangar_Hoth.cpp rodata=7F748D50:8,7F748FA0:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F336000 7F3363EC src/game/levels/level_Hangar_Imperial.cpp rodata=7F748FF0,7F748FC0:2,7F749220:2,7F749004:3,7F749240:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3363EC 7F336714 src/game/levels/level_Hangar_Yavin.cpp rodata=7F749258:3,7F749498:10 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F336714 7F33760C src/game/levels/level_Hangar_Text.cpp rodata=7F7494D8:37,7F74967C:8,7F749650:2,7F74969C:4,7F7497B8:10 -O3 -mps-float -ffast-math -mfast-cast joined
+7F33760C 7F3379A4 src/game/levels/level_Arcade.cpp rodata=7F7497E0:2,7F749950:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3379A4 7F337AEC src/game/levels/levelImperialIndoorBonusCommon.cpp rodata=7F749B88:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F337AEC 7F337B38 src/game/levels/levelHit_B_02_Hoth.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F337B38 7F337B84 src/game/levels/levelHit_B_03_Bespin.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F337B84 7F337BD0 src/game/levels/levelHit_B_04_Dagobah.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F337BD0 7F337C1C src/game/levels/levelHit_B_05_SarlaccPit.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F337C1C 7F337C68 src/game/levels/levelHit_B_07_Endurance.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F337C68 7F337CA0 src/game/levels/levelHit_coop_06_Kothlis.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F337CA0 7F337CEC src/game/levels/levelHit_E_01_Luke.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F337CEC 7F338000 src/game/levels/levelEndorCommon.cpp rodata=7F749D5C:6,7F749D78:3,7F749FAC:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F338000 7F338068 src/game/levels/levelHit_L_01_Yavin.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F338068 7F3380A0 src/game/levels/levelHit_L_02_Dantooine.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3380A0 7F33815C src/game/levels/levelHit_L_03_Ralltiir.cpp rodata=7F74A04C,7F74A0E8:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F33815C 7F3381A8 src/game/levels/levelHit_L_04_Ralltiir_Part2.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3381A8 7F3381F4 src/game/levels/levelHit_L_06_Hoth.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3381F4 7F33822C src/game/levels/levelHit_RAM_F_Kothlis.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F33822C 7F338264 src/game/levels/levelHit_TAG_F_Kothlis.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F338264 7F3382AC src/game/levels/levelHit_W_01_Bakura.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3382AC 7F3382F8 src/game/levels/levelHit_W_02_Ep2.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3382F8 7F3383C4 src/game/levels/levelHit_W_03_Omega3and4.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3383C4 7F338410 src/game/levels/levelHit_W_04_Omega4.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F338410 7F33B35C src/game/level_data/l3d.cpp rodata=7F74A474:12,7F74A4D0:2,7F74A4DC,7F74A4D8,7F74A4E0:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F33B35C 7F342AA4 src/game/level_data/l3dCreate.cpp rodata=7F74A650:3,7F750CB4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F342AA4 7F343B54 src/game/level_data/l3dRanges.cpp rodata=7F7511E8:7 sbss=800A1D34 bss=7F82B600 -O3 -mps-float -ffast-math -mfast-cast joined
+7F343B54 7F343FC8 src/game/level_data/l3dLights.cpp rodata=7F7512E8:7 -O3 -mps-float -ffast-math -mfast-cast joined
+7F343FC8 7F349B68 src/game/asteroids/asteroid.cpp rodata=7F751330:15,7F7513B0:32,7F75146C:10,7F7514FC:11,7F751568:12,7F751824:4,7F751964:7,7F751984 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F349B68 7F34AD40 src/game/asteroids/asteroidOctTree.cpp rodata=7F751988:4,7F7519AC:4 -O3 -mps-float -ffast-math -mfast-cast joined
+7F34AD40 7F34DD9C src/game/asteroids/debris.cpp rodata=7F7519C0:38 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F34DD9C 7F34EF44 src/game/asteroids/debrisStream.cpp rodata=7F751AB8:2,7F751ACC:2,7F751AC8,7F751AD4:3,7F751B64:5,7F751B78:4 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F34EF44 7F34FA94 src/game/collision/quadTreeStatic.cpp rodata=7F751B90:2,7F751C00:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F34FA94 7F3534F0 src/game/landscape/landscape2_CacheControl.cpp rodata=7F751C28:14,7F751C80:2,7F751C78,7F751C8C:2,7F751C98:2 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F3534F0 7F353E90 src/game/landscape/landscape2_Data.cpp rodata=7F751CAC:6 -O3 -mps-float -ffast-math -mfast-cast joined
+7F353E90 7F35480C src/game/landscape/landscape2_Lights.cpp rodata=7F751D28:14 -O3 -mps-float -ffast-math -mfast-cast joined
+7F35480C 7F354980 src/game/landscape/landscape2_ProjectedReflections.cpp rodata=7F751D70:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F354980 7F354B10 src/game/landscape/landscape2_ProjectedShadows.cpp rodata=7F751D78 -O3 -mps-float -ffast-math -mfast-cast joined
+7F354B10 7F355C0C src/game/landscape/landscape2_Render.cpp rodata=7F751D90:13,7F751D80,7F751DF8:4,7F751E10:4 -O3 -mps-float -ffast-math -mfast-cast joined
+7F355C0C 7F35616C src/game/landscape/landscape2_SendGeometry.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F35616C 7F3582FC src/game/landscape/landscape2_VertexGeneration.cpp rodata=7F751E20:6 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F3582FC 7F35B1CC src/game/landscape/landscape2_Visibility.cpp rodata=7F751E48:35 -O3 -mps-float -ffast-math -mfast-cast joined
+7F35B1CC 7F35BC98 src/game/landscape/landscape2_Water.cpp rodata=7F751EF0:26 -O3 -mps-float -ffast-math -mfast-cast joined
+7F35BC98 7F35C09C src/game/tiles/tile_BuildingLight.cpp rodata=7F751F68:4 -O3 -mps-float -ffast-math -mfast-cast joined
+7F35C09C 7F35D510 src/game/tiles/tile_Data.cpp rodata=7F751FB0:2,7F751FD4,7F751FF4:3,7F752000:4,7F75201D,7F75202C:3,7F751FA8,7F751FC4,7F751FE4,7F752064:2 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F35D510 7F35D694 src/game/tiles/tile_Emboss.cpp rodata=7F752070:4,7F7520A0,7F752088:6 -O3 -mps-float -ffast-math -mfast-cast joined
+7F35D694 7F35D84C src/game/tiles/tile_Lights.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F35D84C 7F35FE38 src/game/tiles/tile_Render.cpp rodata=7F752108:30,7F752100,7F7521C8:6 -O3 -mps-float -ffast-math -mfast-cast joined
+7F35FE38 7F3602B0 src/game/tiles/tile_Shadows.cpp rodata=7F7521E0:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3602B0 7F36050C src/game/vegetation/vegetation_Cache.cpp rodata=7F752240:3,7F752220:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F36050C 7F363734 src/game/vegetation/vegetation_Data.cpp rodata=7F752280:3,7F7522A0:42,7F67221C,7F7523AC:2,7F7523B8:18,7F752290,7F752448:7 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_vegetationStaticInit
+7F363734 7F364910 src/game/vegetation/vegetation_GX.cpp rodata=7F752478:2,7F75249C:6,7F7524B8,7F7524B4,7F7524BC:5,7F752494:2,7F7524D0:2 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F364910 7F3654C8 src/game/vegetation/vegetation_Interaction.cpp rodata=7F752508:2,7F752520,7F752518,7F752524:6 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3654C8 7F365FD4 src/game/vegetation/vegetation_Occluder.cpp rodata=7F752568:11 -O3 -mps-float -ffast-math -mfast-cast joined
+7F365FD4 7F36AF6C src/game/vegetation/vegetation_Render.cpp rodata=7F7525D8:5,7F7525F0:46,7F7526DC,7F7526D0:2,7F7526E0:9,7F7525EC,7F752734:7 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F36AF6C 7F36CE5C src/game/vegetation/vegetation_PosManager.cpp rodata=7F752750:18,7F752854,7F752878,7F752864 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F36CE5C 7F36FC68 src/game/vegetation/vegetation_Render2.cpp rodata=7F7528A0:17,7F752A50:34,7F7529E0 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F36FC68 7F37044C src/game/vegetation/vegetationModels.cpp rodata=7F752B60:8 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F37044C 7F3706B4 src/game/sky/skyBakura.cpp rodata=7F752BB8:4,7F752D4C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3706B4 7F377500 src/game/sky/skyBasic.cpp rodata=7F752D70,7F752D68:2,7F752D78:33,7F752F0C:31,7F753014:6,7F753038:8,7F7530F4:72,7F752FE0:2,7F753320:67,7F752F08,7F752FD8:2,7F752FF8:2,7F75302C,7F7538E4:8,7F753A30:14 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F377500 7F3780D4 src/game/sky/skyBespin.cpp rodata=7F753A68:50,7F753E64:18 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3780D4 7F3782F4 src/game/sky/skyEndor.cpp rodata=7F753EC8,7F754024:2,7F754050:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3782F4 7F378864 src/game/sky/skyEndorSpace.cpp rodata=7F754070:20,7F75426C:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F378864 7F3796EC src/game/sky/skyGas.cpp rodata=7F754290:35,7F7544BC:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3796EC 7F37A2C8 src/game/sky/skyGeneric.cpp rodata=7F7544F8:23,7F7546F4:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F37A2C8 7F37ABFC src/game/sky/skyHoth.cpp rodata=7F754788:43,7F7549F4:2,7F75489C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F37ABFC 7F37AFEC src/game/sky/skyIson.cpp rodata=7F754A20:4,7F754CD4:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F37AFEC 7F37B4E0 src/game/sky/skyKothlis.cpp rodata=7F754CF8:7,7F754FF4:14 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F37B4E0 7F37BFA0 src/game/sky/skyMaw.cpp rodata=7F755050:32,7F7553BC:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F37BFA0 7F37C0B4 src/game/objects/skyOrdMantell.cpp rodata=7F755564:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F37C0B4 7F37C754 src/game/sky/skyPrefsbelt.cpp rodata=7F755588:26,7F755920,7F755918,7F755904,7F755934:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F37C754 7F37C8FC src/game/sky/skyRalltiir.cpp rodata=7F755948,7F755AAC:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F37C8FC 7F37CAC0 src/game/sky/skySun.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F37CAC0 7F37D5B0 src/game/sky/skyYavin.cpp rodata=7F755B84:5,7F755BD4:7,7F755C00:36,7F755FC4:3,7F755BBC:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F37D5B0 7F37DE2C src/game/system/gbaLink.cpp rodata=7F755FF0:3 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F37DE2C 7F380AE0 src/game/cutscene/csPlayer.cpp rodata=7F75650C:2,7F756550:6,7F756588:11,7F756544,7F756610:2,7F7566E0,7F75680C,7F756870 sbss=800A1DB4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F380AE0 7F38111C src/game/cutscene/csActor.cpp rodata=7F756878:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F38111C 7F382068 src/game/cutscene/csEvent.cpp rodata=7F756998,7F7569E0,7F756A30 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F382068 7F3856D4 src/game/cutscene/csEventHandler.cpp rodata=7F756B1C:2,7F756B28:41,7F756C18:5,7F756C48:5,7F756FA4:6,7F756EDC,7F756F88,7F756EC0,7F756F64,7F756F00,7F757070:3,7F7570FC,7F756F20:2,7F7570D8,7F756B24,7F756C44,7F7571D4:9 sdata=800A3578:2 sbss=800A1DBC:3 bss=7F82BE28 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F3856D4 7F3859C0 src/game/cutscene/csSequence.cpp rodata=7F7571F8:2,7F757240 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3859C0 7F385C08 src/game/cutscene/csCameraList.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F385C08 7F387100 src/game/cutscene/csCameraSet.cpp rodata=7F757388:12 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F387100 7F38DF14 src/game/cutscene/csObjGeneric.cpp rodata=7F757610:2,7F757708:2,7F75771C:59,7F757710,7F757A08:8,7F757618:9,7F7575AC:3,7F757A40,7F75C61C:2,7F75CDF8:4,7F75CC4C:4,7F75CBE0:2,7F75CD20:2,7F75CB7C,7F75D3B8:4,7F75CEA4:2,7F75CD84:2,7F75CA84:2,7F75D0E0,7F75CB28,7F75D184:2,7F75CAD0,7F75D230:4,7F75D554:18,7F75CF18:2,7F75CFFC:2,7F75D4AC:2,7F75DBA8:4,7F75CF84,7F75D068,7F75DD9C -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F38DF14 7F38E5D4 src/game/cutscene/cSVFXprojection.cpp rodata=7F7601F8:4,7F76026C:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F38E5D4 7F38E750 src/game/cutscene/csLegacyVFX.cpp rodata=7F7602E0,7F760374 -O3 -mps-float -ffast-math -mfast-cast joined
+7F38E750 7F38F130 src/game/cutscene/csGameServices.cpp rodata=7F760378:3,7F7603B8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F38F130 7F38F1B8 src/game/cutscene/csSceneList.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F38F1B8 7F38F9D8 src/game/cutscene/csServices.cpp rodata=7F760484 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F38F9D8 7F3903F4 src/game/cutscene/csHangarPlayer.cpp rodata=7F760564:2,7F760598:3,7F760584:4,7F7618AC,7F761B00,7F761AF8,7F761B08:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F3903F4 7F391FBC src/game/cutscene/csHangarScenes.cpp rodata=7F761C98,7F761CA0:180 -O3 -mps-float -ffast-math -mfast-cast -frtti joined static_init=RS_cutsceneSoundsStaticInit
+7F391FBC 7F3925CC src/game/models/olema_AlphaSort.cpp rodata=7F7626EC:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3925CC 7F393E38 src/game/models/olema_Geom_Mtx.cpp rodata=7F7626F4:7 -O3 -mps-float -ffast-math -mfast-cast joined
+7F393E38 7F39573C src/game/models/olema_Visibility.cpp rodata=7F762710:12,7F76277C -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F39573C 7F396BA4 src/game/models/olema_Geom.cpp rodata=7F762780:12 -O3 -mps-float -ffast-math -mfast-cast joined
+7F396BA4 7F397AF4 src/game/models/olema_Mini.cpp rodata=7F7627B0:13 -O3 -mps-float -ffast-math -mfast-cast joined
+7F397AF4 7F398EF0 src/game/models/olema_Relo.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F398EF0 7F39A288 src/game/models/olema_Render.cpp rodata=7F7627F0:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F39A288 7F39B1F8 src/game/models/olema_VolumetricShadows.cpp rodata=7F76281C:4,7F762808,7F76286C:3 -O3 -mps-float -ffast-math -mfast-cast -frtti joined static_init=RS_volumetricShadowsStaticInit
+7F39B1F8 7F39C044 src/game/models/olema_BoneShadows.cpp rodata=7F762878:4,7F762890:2,7F762888,7F76289C:2,7F76290C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F39C044 7F39D3E0 src/game/models/olema_SimpleShadows.cpp rodata=7F762938:8,7F762A6C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F39D3E0 7F39ED94 src/game/portals/portal_FX.cpp rodata=7F762A98:38,7F762B8C,7F762B90:7 -O3 -mps-float -ffast-math -mfast-cast joined
+7F39ED94 7F39FC08 src/game/portals/portal_Lightmap.cpp rodata=7F762BB8:12 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F39FC08 7F3A2248 src/game/portals/portal_Lighting.cpp rodata=7F762BF8:17,7F762C4C,7F762C48,7F762C50:6 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3A2248 7F3A2F3C src/game/portals/portal_LightmapLoadBalancing.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3A2F3C 7F3A36D0 src/game/portals/portal_Portals.cpp rodata=7F762C68:8,7F762C94 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3A36D0 7F3A3AC4 src/game/portals/portal_ProjectedShadows.cpp rodata=7F762C98:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3A3AC4 7F3A4BB0 src/game/portals/portal_Projectors.cpp rodata=7F762CA0:13,7F762CF8:10 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3A4BB0 7F3A5AD4 src/game/portals/portal_Render.cpp rodata=7F762D20:10 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3A5AD4 7F3A63F8 src/game/portals/portal_Sectors.cpp rodata=7F762D48:10 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3A63F8 7F3A74B0 src/game/portals/portal_Tree.cpp rodata=7F762D70:4,7F762D90,7F762D88,7F762D94:2 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F3A74B0 7F3A7D88 src/game/portals/portal_World.cpp rodata=7F762DA0:11 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3A7D88 7F3A80A4 src/game/portals/portalPath.cpp rodata=7F762E14:4 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3A80A4 7F3A93B4 src/game/graphics/rendering.cpp rodata=7F762E30:17,7F763090:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3A93B4 7F3AA1D0 src/game/graphics/gx_Buffering.cpp rodata=7F763098:2,7F7630A8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3AA1D0 7F3AA348 src/game/graphics/gx_CameraEdges.cpp rodata=7F7630B0:6 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3AA348 7F3AB274 src/game/graphics/gx_Camera.cpp rodata=7F7630C8:17,7F763120:9 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3AB274 7F3AB464 src/game/graphics/gx_DebugDraw.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3AB464 7F3AB8A4 src/game/graphics/gx_Device.cpp rodata=7F763190:11 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3AB8A4 7F3AC4FC src/game/graphics/gx_Layout.cpp rodata=7F763320:11 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3AC4FC 7F3AF7F8 src/game/graphics/gx_Rastport.cpp rodata=7F763358:27 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3AF7F8 7F3B034C src/game/graphics/gx_Screen.cpp rodata=7F7633E8:14 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3B034C 7F3B0868 src/game/graphics/gx_Viewport.cpp rodata=7F763428:8 data=7F672554 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3B0868 7F3B1840 src/game/graphics/pre_Impostors.cpp rodata=7F763458:15,7F7634E0 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B1840 7F3B1868 src/game/asm/RS_impostorChooseLevel.s
+7F3B1868 7F3B1924 src/game/graphics/pre_Impostors_2.cpp rodata=7F7634E8:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B1924 7F3B1DEC src/game/graphics/pre_ImpostorTexturePool.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B1DEC 7F3B20DC src/game/graphics/pre_ModelLights.cpp rodata=7F7634F0:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B20DC 7F3B35D4 src/game/graphics/pre_Sprite3D.cpp rodata=7F763500:16 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3B35D4 7F3B3FD8 src/game/shading/shading.cpp rodata=7F763618:12 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B3FD8 7F3B4A60 src/game/shading/shading_Blooming.cpp rodata=7F763654:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B4A60 7F3B5388 src/game/shading/shading_Color.cpp rodata=7F763668:6 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F3B5388 7F3B5674 src/game/shading/shading_Config.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B5674 7F3B58D4 src/game/shading/shading_Dither.cpp rodata=7F763690:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B58D4 7F3B649C src/game/shading/shading_EnvironmentmapGenerator.cpp rodata=7F7636C0:20 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B649C 7F3B719C src/game/shading/shading_FeedbackTexture.cpp rodata=7F763720:48 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3B719C 7F3B7614 src/game/shading/shading_FifoControl.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B7614 7F3B7EF0 src/game/shading/shading_FontRendering.cpp rodata=7F7637F0:6 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B7EF0 7F3B82D8 src/game/shading/shading_FreeList.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3B82D8 7F3B89D8 src/game/shading/shading_ModelTextures.cpp rodata=7F763818:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B89D8 7F3B8EE0 src/game/shading/shading_KonstColors.cpp rodata=7F763830:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3B8EE0 7F3BB894 src/game/landscape/shading_LandscapeShader.cpp rodata=7F763840:21 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3BB894 7F3BD0C0 src/game/shading/shading_LayeredFog.cpp rodata=7F7638C0:48 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3BD0C0 7F3BDAB4 src/game/shading/shading_LightGroups.cpp rodata=7F7639C4:2,7F7639D4,7F7639CC:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3BDAB4 7F3BEEE4 src/game/shading/shading_UtilityMaps.cpp rodata=7F7639E8:19 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3BEEE4 7F3BF19C src/game/shading/shading_ColorRamp.cpp rodata=7F763A38:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3BF19C 7F3C06A4 src/game/shading/shading_Lights.cpp rodata=7F763A48:20 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3C06A4 7F3C2B74 src/game/shading/shading_LightScattering.cpp rodata=7F763A98:69,7F763BF4 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3C2B74 7F3C2D5C src/game/shading/shading_Math.cpp rodata=7F763BF8:10 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3C2D5C 7F3C3F04 src/game/shading/shading_MovieShaders.cpp rodata=7F763C20:22 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3C3F04 7F3C4840 src/game/shading/shading_PlanarReflections.cpp rodata=7F763C8C:5,7F763C88,7F763CA0:11 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3C4840 7F3C5E70 src/game/shading/shading_PostEffects.cpp rodata=7F763CD0:2,7F763CE4:7,7F763D00:2,7F763D1C,7F763D10:2,7F763D20:4,7F763CD8,7F763D30:7 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3C5E70 7F3C74A0 src/game/shading/shading_PostInstance.cpp rodata=7F763D50:39 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3C74A0 7F3C8668 src/game/shading/shading_Projectors.cpp rodata=7F763E30:4 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3C8668 7F3C8E74 src/game/shading/shading_ProjectorsGlobal.cpp rodata=7F763E40:17 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3C8E74 7F3C975C src/game/shading/shading_ScreenOverlay.cpp rodata=7F763E88:7,7F763EB0:3 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3C975C 7F3D5654 src/game/shading/shading_Shaders.cpp rodata=7F763EC0:15 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F3D5654 7F3D6430 src/game/shading/shading_ShaderParts.cpp rodata=7F763EFC:6,7F763F40:10 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3D6430 7F3D70F4 src/game/shading/shading_ShadersIndirect.cpp rodata=7F763F70:15 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3D70F4 7F3D75BC src/game/shading/shading_Shadows.cpp rodata=7F763FB0:13 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3D75BC 7F3D849C src/game/shading/shading_ShadowsInstance.cpp rodata=7F764000:13 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3D849C 7F3D87A4 src/game/shading/shading_Specular.cpp rodata=7F764038:14 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3D87A4 7F3DAA98 src/game/shading/shading_Text.cpp rodata=7F764090:15,7F7640E8:5,7F764130:6,7F764150:5,7F76416C:7,7F76418C,7F764198:5 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F3DAA98 7F3DB6A8 src/game/shading/shading_TextureCache.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F3DB6A8 7F3DBBD0 src/game/shading/shading_TexturePriorityList.cpp rodata=7F7641C8:6,7F7641E8:5 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3DBBD0 7F3DCF28 src/game/shading/shading_TextureStreaming.cpp rodata=7F764200:8,7F76422C,7F764230:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F3DCF28 7F3DD35C src/game/shading/shading_MaterialTools.cpp rodata=7F764254,7F764258:3,7F76426C -O3 -mps-float -ffast-math -mfast-cast joined
+7F3DD35C 7F3DF508 src/game/shading/shading_VolumetricFog.cpp rodata=7F764270:36 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3DF508 7F3E26A4 src/game/landscape/shading_WaterShaders.cpp rodata=7F764330:36,7F7643D8,7F7643D0,7F7643DC:22,7F764438:11,7F76446C:2,7F764468,7F764478:20 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3E26A4 7F3E2BEC src/game/shading/shading_Wireframe.cpp rodata=7F764504:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3E2BEC 7F3E2DC0 src/game/shading/shading_Z.cpp rodata=7F76450C:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3E2DC0 7F3E3758 src/game/data/usb_Registry.cpp rodata=7F76461C:3 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F3E3758 7F3E448C src/game/shading/textData.cpp rodata=7F764640:7,7F764698:2,7F764688,7F7646A8:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3E448C 7F3E7BC0 src/game/data/dataManager.cpp rodata=7F7646B4,7F7646B0,7F7646C0:2,7F76472C:4,7F764768:21 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F3E7BC0 7F3E8660 src/game/data/dataManager_Stream.cpp rodata=7F764840:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3E8660 7F3EB0CC src/game/data/dataManager_Textures.cpp rodata=7F7648C8,7F76488C:10,7F764904:2,7F7649B0:3 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F3EB0CC 7F3EBBD4 src/game/data/dataManager_Bundles.cpp rodata=7F7649BC:3 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_bundlesStaticInit
+7F3EBBD4 7F3ED4C8 src/game/main/memCardHandler.cpp rodata=7F7649E0:3,7F764A1C,7F7649F8:2 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_memCardStaticInit
+7F3ED4C8 7F3EF230 src/game/main/messageBox.cpp rodata=7F764A28:51 -O3 -mps-float -ffast-math -mfast-cast joined
+7F3EF230 7F3EFCE0 src/game/main/licenseScreen.cpp rodata=7F765190:34,7F765328:4,7F765320,7F76533C,7F76536C:6 -O3 -mps-float -ffast-math -mfast-cast -frtti joined static_init=RS_licenseScreenStaticInit
+7F3EFCE0 7F3F4D34 src/game/player/mmlMisc.cpp rodata=7F765388:21,7F7653E0,7F7653DC,7F7653E4:33,7F765470:27,7F7654E4:11,7F765518:2,7F765514,7F765528:2,7F7655FC:4,7F765658:7 bss=7F843AB8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3F4D34 7F3F6014 src/game/player/tagPoint.cpp rodata=7F765678:8,7F7656D0,7F7656E0:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3F6014 7F3F7750 src/game/camera/camera.cpp rodata=7F7656F8:10,7F765880,7F7658C8,7F7658D0:2,7F7658E0:11 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_cameraStaticInit
+7F3F7750 7F3F94E4 src/game/camera/cameraTrack.cpp rodata=7F765910:36,7F765B68,7F765BC0 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F3F94E4 7F3FFDCC src/game/camera/cameraFollow.cpp rodata=7F765BC8:45,7F765C94:42,7F766040:2,7F765C84:4,7F7660D8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F3FFDCC 7F401E84 src/game/camera/cameraBlend.cpp rodata=7F7660E8:11,7F766118:7,7F7664D4,7F7660E0:2,7F766114,7F766510:9 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F401E84 7F40413C src/game/camera/cameraViewport.cpp rodata=7F766550:8,7F76661C:3,7F766694:12 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F40413C 7F405A50 src/game/camera/cameraManager.cpp rodata=7F7666E4:3,7F7667AC,7F7666F4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F405A50 7F408FC8 src/game/camera/cameraZone.cpp rodata=7F766820:14,7F766860:5,7F766878:2,7F766874,7F766AF8,7F766B18,7F766B08,7F766B48,7F766B34,7F76685C,7F766BE8:3,7F766BF8,7F766C00:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F408FC8 7F40A840 src/game/camera/breadcrumbs.cpp rodata=7F766C10:8,7F766CF0,7F766E28:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40A840 7F40B8C4 src/game/physics/physicsCloth.cpp rodata=7F766E40,7F766E70,7F766E48:3,7F766E80:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40B8C4 7F40CEE4 src/game/physics/physicsCollisionCylinder.cpp rodata=7F766E98:17,7F766F88 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40CEE4 7F40D47C src/game/physics/physicsCollisionGame.cpp rodata=7F766FA8:5,7F767068,7F7670C8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40D47C 7F40DAA4 src/game/physics/physicsCollisionObject.cpp rodata=7F7670D0:6,7F7671A0,7F7671C0,7F7671BC -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40DAA4 7F40DE80 src/game/physics/physicsCollisionPlane.cpp rodata=7F7671C8,7F767278 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40DE80 7F40EF48 src/game/physics/physicsCollisionSphere.cpp rodata=7F767298:3,7F7672E4:3,7F767330:9,7F767400:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40EF48 7F40EFF4 src/game/physics/physicsForce.cpp rodata=7F767460 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40EFF4 7F40F358 src/game/physics/physicsForceATAT.cpp rodata=7F767470:3,7F7674B8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40F358 7F40F4EC src/game/physics/physicsForceDrag.cpp rodata=7F767510:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40F4EC 7F40F664 src/game/physics/physicsForceGravity.cpp rodata=7F767560:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F40F664 7F40F8FC src/game/physics/physicsForceSphere.cpp rodata=7F767580:3,7F7675C8 -O3 -mps-float -ffast-math -mfast-cast -fno-implement-inlines -frtti joined
+7F40F8FC 7F4103D4 src/game/physics/physicsForceSpring.cpp rodata=7F7675E8:8,7F767680,7F767638:2,7F767698:4 -O3 -mps-float -ffast-math -mfast-cast -fno-implement-inlines -frtti joined=placed
+7F4103D4 7F410744 src/game/physics/physicsForceWind.cpp rodata=7F7676A8:3,7F7676F0 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F410744 7F410C24 src/game/physics/physicsLargeVector.cpp rodata=7F767720 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F410C24 7F412434 src/game/physics/physicsParticleSystem.cpp rodata=7F767740:8,7F767764:3,7F767770:4,7F76778C,7F767790:2,7F7677B8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F412434 7F412B24 src/game/physics/physicsSymmetricMatrix.cpp rodata=7F7677F0:2,7F767810:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F412B24 7F413488 src/game/player/rumble.cpp rodata=7F767868,7F767870:3,7F76786C,7F767980 -O3 -mps-float -ffast-math -mfast-cast joined=placed static_init=RS_rumbleManagerStaticInit
+7F413488 7F4176C8 src/game/collision/collisionHandler.cpp rodata=7F767988:7,7F7679B0:34,7F767B64,7F767B8C:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F4176C8 7F4181E4 src/game/player/playerInput.cpp rodata=7F767BA8:20 -O3 -mps-float -ffast-math -mfast-cast -fno-static-dtors joined static_init=RS_playerInputsStaticInit
+7F4181E4 7F419C54 src/game/player/playerControllerInfo.cpp rodata=7F767BF8:9,7F767C20:3,7F767C1C,7F767C2C:16,7F767D18,7F767E50:6,7F767E70:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F419C54 7F41A110 src/game/player/playerRumble.cpp rodata=7F767F08:4,7F767F88:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F41A110 7F41BBA8 src/game/player/playerConfig.cpp rodata=7F767FA0:159,7F76A288:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_playerConfigsStaticInit
+7F41BBA8 7F41D0AC src/game/player/playerForce.cpp rodata=7F76A8E0:24 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F41D0AC 7F423CD4 src/game/camera/playerCamera.cpp rodata=7F76A9C0:16,7F76AA08:57,7F76AAF4:7,7F76DF04:2,7F76DF60:2,7F76DF2C:2,7F76DFF4:3,7F76E060,7F76E030:2,7F76DFA4:2,7F76DF90,7F76DFE0,7F76AA00:2,7F76AAEC:2,7F76E19C:9 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F423CD4 7F42B168 src/game/camera/playerCameraManager.cpp rodata=7F76E1D8:36,7F76E278:2,7F76E274,7F76E288:22,7F76E774,7F76E7C4:2,7F76E81C:14 sbss=800A1F5C:17 bss=7F84508C:17 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F42B168 7F42C1C8 src/game/player/playerCollisionHandler.cpp rodata=7F76E878:15,7F76EDFC:4,7F76EEC8:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F42C1C8 7F42D0B8 src/game/player/playerGunHandler.cpp rodata=7F76EEE8:17,7F76EF30:2,7F76EF2C,7F76EF38,7F76EFC0:9 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F42D0B8 7F433404 src/game/player/player.cpp rodata=7F76EFF8:14,7F76F03C,7F76F040:23,7F76F9E4,7F76F030:3,7F76FADC:5,7F76FAF8:21 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F433404 7F434334 src/game/player/playerStats.cpp rodata=7F76FB58:3,7F76FC44,7F76FC48:25 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed static_init=RS_statsStaticInit
+7F434334 7F437AA4 src/game/player/playerState.cpp rodata=7F76FCC8:24,7F76FD48:18,7F76FD2C,7F76FE40,7F76FFA4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F437AA4 7F438250 src/game/player/playerChase.cpp rodata=7F76FFB0:9,7F7700B0:6,7F7700CC -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F438250 7F43ABA0 src/game/player_craft/playerCraft.cpp rodata=7F7700D0:4,7F7700EC:14,7F770128:6,7F770C9C,7F7700E4:2,7F7700E0,7F770D90,7F770D98:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F43ABA0 7F43E3DC src/game/player_craft/playerCraftAutopilot.cpp rodata=7F770DA8:47,7F770E68:5,7F770E64,7F770E7C:5,7F770E94:2,7F770E90,7F771018:4 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F43E3DC 7F440FE4 src/game/player_craft/playerCraftControls.cpp rodata=7F771028:14,7F771064,7F771060,7F771068:22,7F7711B4:4 -O3 -mps-float -ffast-math -mfast-cast joined
+7F440FE4 7F444178 src/game/player_craft/playerCraftPhysics.cpp rodata=7F7711C8:40,7F7712E8:12 -O3 -mps-float -ffast-math -mfast-cast joined
+7F444178 7F445160 src/game/player_craft/playerCraftSwitch.cpp rodata=7F771318:11 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F445160 7F446A08 src/game/player_craft/playerCraftCockpit.cpp rodata=7F7714B8:17,7F77150C,7F771748:2,7F7717BC:2,7F771504:2,7F7718A8:2,7F7718B8:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_cockpitStaticInit
+7F446A08 7F446F90 src/game/player_craft/playerCraftHealth.cpp rodata=7F7718D8:7 -O3 -mps-float -ffast-math -mfast-cast joined
+7F446F90 7F448EE8 src/game/player_craft/playerCraftXWing.cpp rodata=7F7719D4:52,7F771B10:24,7F773BE0,7F773B90,7F773BCC,7F773BF4:2,7F773BAC:2,7F773CA8:5 sbss=800A1FA4:3 bss=7F845428:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F448EE8 7F44BBAC src/game/player_craft/playerCraftAWing.cpp rodata=7F773D0C:53,7F773E64:35,7F775E60,7F775E10,7F775E4C,7F775E74:2,7F775E2C:2,7F775F64,7F775F94:6 sbss=800A1FB0:5 bss=7F845478:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F44BBAC 7F44E964 src/game/player_craft/playerCraftBWing.cpp rodata=7F77603C:26,7F7760AC:44,7F7761D4:28,7F77864C,7F778630,7F7785E0,7F77861C,7F778660:2,7F7785FC:2,7F7760A8,7F778728:4 sbss=800A1FC4 bss=7F84551C -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F44E964 7F45011C src/game/player_craft/playerCraftCloudCar.cpp rodata=7F778780:40,7F778878:16,7F77A7B8,7F77A764,7F77A7A0,7F77A7D0:2,7F77A780:2,7F77A838:4 sbss=800A1FC8:4 bss=7F845554:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F45011C 7F452560 src/game/player_craft/playerCraftImperialShuttle.cpp rodata=7F77A848:41,7F77A940:11,7F77A978:15,7F77CAAC,7F77CA40,7F77CA8C,7F77CACC:2,7F77CA64:2,7F77A96C:3,7F77CB3C:7 sbss=800A1FD8:3 bss=7F8455B0:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F452560 7F454BD4 src/game/player_craft/playerCraftImperialShuttleGun.cpp rodata=7F77CDD0:41,7F77CED4:30,7F77EDC4,7F77ED50:4,7F77EDE8:2,7F77EEFC sbss=800A1FE4:4 bss=7F845600:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F454BD4 7F456BDC src/game/player_craft/playerCraftImperialTripodGun.cpp rodata=7F77EF00:40,7F77F004:27,7F780EB4,7F780E40:4,7F780ED4:2,7F780FE8:2 sbss=800A1FF4:4 bss=7F84565C:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F456BDC 7F45A100 src/game/player_craft/playerCraftMilleniumFalcon.cpp rodata=7F781188:51,7F7812C4:39,7F784324,7F784308,7F78429C,7F7842E8,7F784344:4,7F7842C0:2,7F784484:11 sbss=800A2004:4 bss=7F8456C0:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F45A100 7F45C534 src/game/player_craft/playerCraftMilleniumFalconGun.cpp rodata=7F784588:41,7F78468C:32,7F78655C,7F7864E8:4,7F786580:2,7F78667C sbss=800A2014:4 bss=7F84571C:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F45C534 7F45E5C8 src/game/player_craft/playerCraftMilleniumFalconMiniGun.cpp rodata=7F786680:42,7F78678C:26,7F786800,7F788640,7F7885C0:4,7F788668:2,7F788780 sbss=800A2024:4 bss=7F845778:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F45E5C8 7F45FDCC src/game/player_craft/playerCraftNSF.cpp rodata=7F7887D8:41,7F7888E8:18,7F78ACD8,7F78AC90,7F78ACC4,7F78ACEC:2,7F78ACA8:2,7F78AD8C:4 sbss=800A2034:4 bss=7F8457D4:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F45FDCC 7F462574 src/game/player_craft/playerCraftSkyHopper.cpp rodata=7F78ADDC:50,7F78AF08:11,7F78B034:15,7F78D51C,7F78D4C0,7F78D504,7F78D534:2,7F78D4E0:2,7F78D5B8:6 sbss=800A2044:6 bss=7F845830:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F462574 7F464EEC src/game/player_craft/playerCraftSlave.cpp rodata=7F78D6AC:46,7F78D7D0:27,7F7905BC,7F79056C,7F7905A8,7F7905D0:4,7F790588:2,7F790698:6 sbss=800A205C:3 bss=7F8458A4:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F464EEC 7F466BBC src/game/player_craft/playerCraftYWing.cpp rodata=7F7906F0:46,7F79087C:24,7F792870,7F792820,7F79285C,7F792884:2,7F79283C:2,7F792928:5 sbss=800A2068:3 bss=7F8458F4:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F466BBC 7F46847C src/game/player_craft/playerCraftTieInterceptor.cpp rodata=7F7929A8:46,7F792AC0:18,7F794B14,7F794AAC,7F794AF8,7F794B34:2,7F794AD0:2,7F794BA4:4 sbss=800A2074:4 bss=7F845944:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F46847C 7F469C98 src/game/player_craft/playerCraftTieBomber.cpp rodata=7F794DF4:45,7F794F00:6,7F796E34,7F796DD8,7F796E1C,7F796E4C:2,7F796DF8:2,7F796ED0:4 sbss=800A2084:3 bss=7F8459A0:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F469C98 7F46BF44 src/game/player_craft/playerCraftTieHunter.cpp rodata=7F7971AC:25,7F79721C:23,7F7972FC:28,7F7999DC,7F799980,7F7999C4,7F7999F4:2,7F7999A0:2,7F797218,7F799A60:6 sbss=800A2090:4 bss=7F8459C4:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F46BF44 7F46D62C src/game/player_craft/playerCraftTieFighter.cpp rodata=7F799CB8:41,7F799DB0:16,7F79BD08,7F79BCAC,7F79BCF0,7F79BD24:2,7F79BCCC:2,7F79BD90:4 sbss=800A20A0:4 bss=7F845A20:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F46D62C 7F46ECE8 src/game/player_craft/playerCraftTieVader.cpp rodata=7F79BE58:40,7F79BF68:18,7F79E340,7F79E2EC,7F79E328,7F79E358:2,7F79E308:2,7F79E3C0:4 sbss=800A20B0:4 bss=7F845A7C:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F46ECE8 7F4716E4 src/game/player_craft/playerCraftATATGun.cpp rodata=7F79E3D0:41,7F79E4D0:26,7F79E540:8,7F7A03A8,7F7A0354:4,7F7A03C0:2,7F7A04EC,7F7A04F4 sbss=800A20C0:4 bss=7F845AD8:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F4716E4 7F477460 src/game/player_craft/playerCraftATST.cpp rodata=7F7A0600:20,7F7A065C,7F7A0654:2,7F7A0660:19,7F7A06B8:39,7F7A07C8:28,7F7A087C:31,7F7A083C:3,7F7A2A88,7F7A2A6C,7F7A2A24,7F7A2A58,7F7A2A9C:2,7F7A2A3C:2,7F7A2BAC:12 sbss=800A20D0:2 bss=7F845B3C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F477460 7F47CECC src/game/player_craft/playerCraftATPT.cpp rodata=7F7A2C80:82,7F7A2E40:21,7F7A2F40:33,7F7A2E94:7,7F7A515C,7F7A5114,7F7A5148,7F7A518C:2,7F7A5178,7F7A512C:2,7F7A527C:13 sbss=800A20D8:2 bss=7F845B80:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F47CECC 7F4809F8 src/game/player_craft/playerCraftSnowSpeeder.cpp rodata=7F7A52F4:79,7F7A5484:16,7F7A54C8:10,7F7A7528,7F7A74C8,7F7A750C,7F7A7544:2,7F7A74E8:2,7F7A75B8:7 sbss=800A20E0:2 bss=7F845BC4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F4809F8 7F487AD0 src/game/player_craft/playerCraftSpeederBike.cpp rodata=7F7A7640:35,7F7A76E0:48,7F7A77B8:5,7F7A77B4,7F7A77B0,7F7A77D0:27,7F7A78C0:5,7F7A7AD4:3,7F7A7914:11,7F7A7AE0:8,7F7AD1C8,7F7AD1A8,7F7AD0FC,7F7AD15C:3,7F7AD11C:3,7F7AD214:2,7F7AD524:4,7F7AD30C,7F7AD670:4,7F7AD410:2,7F7A76CC:5,7F7AD8D0:14,7F7A7A64:14,7F7A7848:2,7F7A7890:12 sdata2=800A3670,800A3668 sbss=800A20E8:2,800A20F4,800A20F0 bss=7F845C08:2,7F845C60,7F845C20 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F487AD0 7F489868 src/game/player_craft/playerCraftJSF.cpp rodata=7F7ADA28:54,7F7ADB70:20,7F7AFF98,7F7AFF50,7F7AFF84,7F7AFFAC:2,7F7AFF68:2,7F7B004C:5 sbss=800A20F8:5 bss=7F845CA0:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F489868 7F48C018 src/game/player_craft/playerCraftLandSpeeder.cpp rodata=7F7B0068:72,7F7B2574,7F7B2554,7F7B24F4,7F7B2538,7F7B2590:2,7F7B2514:2,7F7B2748:12 sbss=800A210C:2 bss=7F845D08:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F48C018 7F48E614 src/game/player_craft/playerCraftRudi.cpp rodata=7F7B2820:58,7F7B2974:24,7F7B4A50,7F7B4A08,7F7B4A3C,7F7B4A64:2,7F7B4A20:2,7F7B4B2C:7 sbss=800A2114:3 bss=7F845D20:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F48E614 7F490E64 src/game/player/playerActor.cpp rodata=7F7B4B48:30,7F7B595C,7F7B59BC:8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F490E64 7F495F88 src/game/player/playerActorControls.cpp rodata=7F7B5A58:38,7F7B5AF4:7,7F7B5B14,7F7B5B10,7F7B5B20:5,7F7B5B1C,7F7B5CAC:6,7F7B5AF0,7F7B5CC4:9 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F495F88 7F49B7D8 src/game/player/playerActorPhysics.cpp rodata=7F7B5DE4:75,7F7B5DDC:2,7F7B6140:3 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F49B7D8 7F49CF34 src/game/player/playerActorTargeting.cpp rodata=7F7B6150:22,7F7B630C:3 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F49CF34 7F49F64C src/game/player/playerActorWeapons.cpp rodata=7F7B6318:8,7F7B64D8:2,7F7B64E8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F49F64C 7F4A124C src/game/player/playerActorDarthVader.cpp rodata=7F7B64F8:26,7F7B6574:24,7F7B8B50,7F7B8B30,7F7B8AF8:2,7F7B8B6C:2,7F7B656C:2,7F7B8C64:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F4A124C 7F4AEB7C src/game/player/playerActorLuke.cpp rodata=7F7B8D74:62,7F7B8E8C:25,7F7B8EF0:50,7F7D29F0,7F7D29D4,7F7D2990:3,7F7D2A04:2,7F7D2B08,7F7D2AA4,7F7D2B68:39,7F7D2A50,7F7D3890:17,7F7B8E84:2,7F7D3D18:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F4AEB7C 7F4AF008 src/game/player/playerConfigHan.cpp rodata=7F7D3D50:25,7F7D3F98:2,7F7D400C -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F4AF008 7F4B126C src/game/player/playerActorTaunTaun.cpp rodata=7F7D4010:51,7F7D412C:10,7F7D40F4:2,7F7D66FC,7F7D66DC,7F7D66A8:2,7F7D6714:2,7F7D6808:3 sbss=800A2120:2 bss=7F845D70:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F4B126C 7F4B1FEC src/game/player/playerManager.cpp rodata=7F7D6FA4,7F7D6FA8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4B1FEC 7F4B63C8 src/game/player/playerSpawn.cpp rodata=7F7D701C,7F7D6FB4:22,7F7D7034:7,7F7D9018:2,7F7DA554:9 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F4B63C8 7F4B70B4 src/game/player/playerModelManager.cpp rodata=7F7DA718:5 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4B70B4 7F4B7604 src/game/player/playerAiming.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4B7604 7F4BAD64 src/game/player/playerRider.cpp rodata=7F7DB578:16,7F7DB5C0:5,7F7DB5B8,7F7DD69C,7F7DD6BC:6,7F7DD954:10 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines -fno-implicit-templates joined=placed
+7F4BAD64 7F4BDAB0 src/game/ai/ai.cpp rodata=7F7DE468:25,7F7DE61C,7F7DE744:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F4BDAB0 7F4C3DBC src/game/ai/aiBot.cpp rodata=7F7DE758:48,7F7DE834:60,7F7DE828:3,7F7DEA58:15 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4C3DBC 7F4C68AC src/game/ai/aiBotAttack.cpp rodata=7F7DEA98:57,7F7DECAC:7 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4C68AC 7F4C6CCC src/game/ai/aiBotEscort.cpp rodata=7F7DECC8:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4C6CCC 7F4C8CEC src/game/ai/aiBotGroup.cpp rodata=7F7DECF0:19,7F7DED90:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4C8CEC 7F4C9390 src/game/ai/aiBotGuard.cpp rodata=7F7DED98:5,7F7DEDD0,7F7DEDC0:4,7F7DEDEC -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4C9390 7F4C9A64 src/game/ai/aiBotMorale.cpp rodata=7F7DEDF0:13,7F7DEF08:6 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4C9A64 7F4C9C10 src/game/ai/aiBotObject.cpp rodata=7F7DEF20,7F7DF008:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4C9C10 7F4CB488 src/game/ai/aiBotTargetting.cpp rodata=7F7DF078,7F7DF010:8,7F7DF048:4,7F7DF0A0:6,7F7DF1C4:3 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4CB488 7F4CC0F4 src/game/ai/aiBotWayPoint.cpp rodata=7F7DF1D0:12,7F7DF2B0:4 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4CC0F4 7F4CC4A8 src/game/ai/aiAttackWave.cpp rodata=7F7DF2D8:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4CC4A8 7F4CD5A4 src/game/ai/aiBotWingman.cpp rodata=7F7DF2F0:19,7F7DF464:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4CD5A4 7F4CE7CC src/game/ai/aiCollisionsCharacter.cpp rodata=7F7DF478:12,7F7DF5FC:2,7F7DF6FC:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F4CE7CC 7F4D09E4 src/game/ai/aiFire.cpp rodata=7F7DF708:7,7F7DF728:17,7F7DF724,7F7DF870:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4D09E4 7F4D19D8 src/game/ai/aiMove.cpp rodata=7F7DF880:2,7F7DFA84,7F7DFAFC:18 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F4D19D8 7F4D917C src/game/ai/aiMoveFreeRoaming.cpp rodata=7F7DFB4C,7F7DFB48,7F7DFB50:149,7F7DFE1C:46,7F7E00B8,7F7E020C:3,7F7E0224:24,7F7E0288:9,7F7E0284,7F7E02AC:5,7F7DFE10:3,7F7E02C0 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F4D917C 7F4DAC44 src/game/ai/aiMoveFreeRoamingAttack.cpp rodata=7F7E02C8:41,7F7E0528:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4DAC44 7F4DACCC src/game/ai/aiMoveFreeRoamingIdle.cpp rodata=7F7E0620:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4DACCC 7F4DAEFC src/game/ai/aiMoveFreeRoamingCharacterWingman.cpp rodata=7F7E0628:5,7F7E0720:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4DAEFC 7F4DE970 src/game/ai/aiMoveFreeRoamingCollisions.cpp rodata=7F7E0738:17,7F7E0784,7F7E0794,7F7E0790,7F7E0798:13,7F7E07D0:33,7F7E0874,7F7E0870,7F7E0878:3,7F7E0890:8,7F7E08B8:19,7F7E07CC,7F7E0A10:2 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F4DE970 7F4DED18 src/game/ai/aiMoveFreeRoamingGround.cpp rodata=7F7E0A18:15,7F7E0A68:2 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4DED18 7F4DFAA4 src/game/ai/aiMoveFreeRoamingRoute.cpp rodata=7F7E0A70:3,7F7E0AB4:8,7F7E0AAC:2,7F7E0B80:4 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F4DFAA4 7F4E01CC src/game/ai/aiMoveFreeRoamingWingman.cpp rodata=7F7E0B90:20,7F7E0CCC:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4E01CC 7F4E2530 src/game/ai/aiMoveFreeRoamingEndor.cpp rodata=7F7E0CD8:12,7F7E0D0C,7F7E0D08,7F7E0D10:65,7F7E1150:12 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4E2530 7F4E2AE0 src/game/ai/aiMoveFreeRoamingWayPoint.cpp rodata=7F7E1180:16,7F7E1208 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4E2AE0 7F4E5130 src/game/ai/aiMoveSpline.cpp rodata=7F7E1210:28,7F7E133C:14 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4E5130 7F4E7C64 src/game/ai/aiMain.cpp rodata=7F7E1378:31,7F7E1414,7F7E1410,7F7E1418:19,7F7E255C,7F7E2564:15 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4E7C64 7F4E88A4 src/game/ai/aiMath.cpp rodata=7F7E2740:7,7F7E2730,7F7E27A4:27 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4E88A4 7F4E9DF8 src/game/ai/aiWayPoint.cpp rodata=7F7E2810:5,7F7E2910:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4E9DF8 7F4EAF84 src/game/ai/aiTurret.cpp rodata=7F7E2928:9,7F7E2A98:5,7F7E2B18:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F4EAF84 7F4EB164 src/game/scripts/scriptCounters.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4EB164 7F4EB484 src/game/scripts/scriptPlayerStart.cpp rodata=7F7E2B48:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4EB484 7F4EB6A4 src/game/scripts/scriptPlayerStart2.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F4EB6A4 7F4EB86C src/game/scripts/scriptPlayerRestart.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F4EB86C 7F4EBD18 src/game/scripts/scriptPlayerRestartPlaces.cpp rodata=7F7E2B50 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4EBD18 7F4EC064 src/game/scripts/scriptPlayerPlace.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F4EC064 7F4EC758 src/game/scripts/scriptPlayerCamera.cpp rodata=7F7E2B54 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4EC758 7F4ECE70 src/game/scripts/scriptCraftChange.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4ECE70 7F4ED084 src/game/scripts/scriptCraftConditions.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F4ED084 7F4ED430 src/game/scripts/scriptPlayerCraft.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F4ED430 7F4ED790 src/game/scripts/scriptPlayerEffects.cpp rodata=7F7E2B58 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4ED790 7F4F076C src/game/scripts/scriptObjects.cpp rodata=7F7E2C40:7,7F7E2C70:5,7F7E2C68 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4F076C 7F4F1BF4 src/game/scripts/unnamed_7F4F076C.cpp rodata=7F7E2C88:23 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4F1BF4 7F4F8148 src/game/scripts/scriptMedals.cpp rodata=7F7E2CF0:18 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4F8148 7F4FA4D0 src/game/animation/animation.cpp rodata=7F7E421C,7F7E40F8:10,7F7E4134,7F7E41B0:8,7F7E4250,7F7E4128:3,7F7E4270:2,7F7E4298:7 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4FA4D0 7F4FA8EC src/game/animation/AnimationDataMgr.cpp -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F4FA8EC 7F4FAF20 src/game/animation/animationEvents.cpp rodata=7F7E42B4:5 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4FAF20 7F4FC05C src/game/animation/ast.cpp rodata=7F7E42E0:9,7F7E434C,7F7E4364:9,7F7E438C:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F4FC05C 7F4FD3C4 src/game/animation/astCore.cpp rodata=7F7E43A0:13,7F7E43E8:8,7F7E440C:5,7F7E4428:8 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F4FD3C4 7F4FE078 src/game/animation/simpleAnim.cpp rodata=7F7E4460:3,7F7E447C:3,7F7E44F8,7F7E4520:2,7F7E448C:3,7F7E44A0:22,7F7E4544 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F4FE078 7F4FF940 src/game/effects/fx.cpp rodata=7F7E45FC:19,7F7E4730:2,7F7E4774:14,7F7E47D8,7F7E47D4,7F7E47E0:14 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F4FF940 7F4FFCD0 src/game/effects/fxUtilities.cpp rodata=7F7E48A8,7F7E48A0,7F7E48B0:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F4FFCD0 7F501258 src/game/effects/fxBattleDroid.cpp rodata=7F7E4AE8:5,7F7E48E8:13,7F7E4A28,7F7E4AC0:6 data=7F7E4B54 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F501258 7F501914 src/game/effects/fxBlast.cpp rodata=7F7E4B80,7F7E4C10:5 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_laserBlastStaticInit
+7F501914 7F503478 src/game/effects/fxBlinkyLights.cpp rodata=7F7E4C70:3,7F7E4CE0:4,7F7E4D24:2,7F7E4D38:18,7F7E4CD4:3,7F7E4DB0:3 -O3 -mps-float -ffast-math -mfast-cast joined=placed static_init=RS_blinkingLightsStaticInit
+7F503478 7F5048F4 src/game/effects/fxBreakingGlass.cpp rodata=7F7E4DF0:13,7F7E4FD0 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_breakingGlassStaticInit
+7F5048F4 7F504B1C src/game/effects/fxPortalHit.cpp rodata=7F7E5000:10 -O3 -mps-float -ffast-math -mfast-cast joined
+7F504B1C 7F5082D8 src/game/effects/fxConTrails.cpp rodata=7F7E50D8:2,7F7E5100:17,7F7E5150,7F7E514C,7F7E5154:20,7F7E51A8,7F7E51A4,7F7E51AC:15,7F7E5274:7,7F7E5298:9,7F7E50E0 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5082D8 7F50AEEC src/game/effects/fxCraft.cpp rodata=7F7E5328:11,7F7E5358,7F7E5354,7F7E535C:10,7F7E5390:30,7F7E5550:11,7F7E55C4:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_engineGlowStaticInit
+7F50AEEC 7F50DA58 src/game/effects/fxCraftDust.cpp rodata=7F7E55D8:20,7F7E564C:10,7F7E563C,7F7E57A0,7F7E591C:3,7F7E5954 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F50DA58 7F50DE9C src/game/effects/fxCraftDamage.cpp rodata=7F7E5958:7,7F7E59E8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F50DE9C 7F514814 src/game/effects/fxDebris.cpp rodata=7F7E5A00:27,7F7E5BB8:12,7F7E5A90:58,7F7E5BF0:4,7F7E6018,7F7E6088,7F7E60B0:12 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F514814 7F517068 src/game/effects/fxDirt.cpp rodata=7F7E6138:28,7F7E61D4:3,7F7E61E0:7,7F7E61CC,7F7E648C,7F7E6470,7F7E64A0:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F517068 7F5178C0 src/game/effects/fxDistort.cpp rodata=7F7E64C0:19 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5178C0 7F519FAC src/game/effects/fxElectricStuff.cpp rodata=7F7E6570:30,7F7E689C:5,7F7E68B4:5,7F7E6868:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F519FAC 7F5645E4 src/game/effects/fxEventsData.cpp rodata=7F7E68F8:523 data=7F674BDC:790 sdata=800A1018:12 sdata2=800A375C:2 bss=7F847A00:3,7F847CBC:11,7F848514:6,7F8488A8:6,7F848DBC:14,7F849808,7F849BA8:29,7F84AFC4:10,7F84B7F8,7F84B9E0,7F84BBC8,7F84BF54,7F84C278,7F84C59C:8,7F84D2DC:6,7F84D6B4:3,7F84D95C:38,7F84F4EC:22,7F850860,7F850BF8,7F850FDC:28,7F852464:2,7F852634:31,7F853DA4:46,7F855F64:2,7F85625C:209,7F85FBF8,7F85FDE0,7F85FFC8,7F860138:29 -O3 -mps-float -ffast-math -mfast-cast -O0 joined static_init=RS_fxEventsStaticInit
+7F5645E4 7F565620 src/game/effects/fxEvents.cpp rodata=7F7EB338:3 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F565620 7F56EB24 src/game/effects/fxExplosion.cpp rodata=7F7EB3F0:37,7F7EB4A0,7F7EB49C,7F7EB4A4:6,7F7EB4C0:19,7F7EB524,7F7EB520,7F7EB528:41,7F7EB600,7F7EB5FC,7F7EB608:18,7F7EBF50:4,7F7EBE34,7F7EBDF8:3,7F7EBDE4,7F7EBDB8:2,7F7EBF14:5,7F7EBF4C,7F7EBF60:11,7F7EBFAC,7F7EBFB8,7F7EBFB0 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F56EB24 7F56FCD0 src/game/effects/fxExploStreaks.cpp rodata=7F7EBFD8:12,7F7EC05C:2,7F7EC068,7F7EC048,7F7EC210,7F7EC014:5,7F7EC224:2,7F7EC028 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F56FCD0 7F570B44 src/game/effects/fxFlares.cpp rodata=7F7EC2D8:21,7F7EC354:4,7F7EC340:5 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed static_init=RS_lightGlowStaticInit
+7F570B44 7F571588 src/game/effects/fxFootprints.cpp rodata=7F7EC364:21 -O3 -mps-float -ffast-math -mfast-cast joined
+7F571588 7F574710 src/game/effects/fxGrass.cpp rodata=7F7EC408:11,7F7EC450:12,7F7EC4D0:2 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_groundCoverStaticInit
+7F574710 7F575DDC src/game/effects/fxIonSparks.cpp rodata=7F7EC528:8,7F7EC5AC:21,7F7EC8DC:7 sbss=800A2188:2 bss=7F861AF8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_ionSparksStaticInit
+7F575DDC 7F5786B8 src/game/effects/fxL3D.cpp rodata=7F7EC918,7F7EDBFC:3,7F7EC920,7F7EDC3C:3,7F7ED99C,7F7ECBD8,7F7ECBE4,7F7ECDFC,7F7EDC7C,7F7EC924,7F7ED958,7F7EC934,7F7ECCC0,7F7ECAD8,7F7EDD10:30,7F7EDC80:6,7F7EDF68:5,7F7EDFB4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F5786B8 7F579B70 src/game/effects/fxLeavesAndTrees.cpp rodata=7F7EE210:23,7F7EE440:2,7F7EE45C sbss=800A2190 bss=7F8638E0 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F579B70 7F57A59C src/game/effects/fxLights.cpp rodata=7F7EE460:8 -O3 -mps-float -ffast-math -mfast-cast joined
+7F57A59C 7F57B4E8 src/game/effects/fxMarks.cpp rodata=7F7EE660:17 -O3 -mps-float -ffast-math -mfast-cast joined
+7F57B4E8 7F57D758 src/game/effects/fxMissiles.cpp rodata=7F7EE6D8:31,7F7EE9FC,7F7EE9E0,7F7EEA18:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F57D758 7F57E0E0 src/game/effects/fxPlumeExplo.cpp rodata=7F7EEA50:32,7F7EEC3C:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F57E0E0 7F57E22C src/game/effects/fxRain.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F57E22C 7F57F058 src/game/effects/fxRain2.cpp rodata=7F7EECE0:14 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F57F058 7F581244 src/game/effects/fxShockwave.cpp rodata=7F7EED30:4,7F7EED60:26,7F7EED40,7F7EF048:2,7F7EF098:2,7F7EF0A8 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F581244 7F587AF0 src/game/effects/fxSmoke.cpp rodata=7F7EF0F8:47,7F7EF1D0,7F7EF1C8,7F7EF1D4:11,7F7EF200:37,7F7EF810:2,7F7EF7FC,7F7EF834:6,7F7EF868:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F587AF0 7F588A2C src/game/effects/fxSpaceStuff.cpp rodata=7F7EF890:16,7F7EFB64:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F588A2C 7F58B91C src/game/effects/fxSparks.cpp rodata=7F7EFBC0:8,7F7EFC00:34,7F7EFBA0:2,7F7EFF4C:4,7F7EFE88:2,7F7EFF20:4,7F7EFBE0,7F7EFCA8 sbss=800A219C bss=7F863C30 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F58B91C 7F58BD50 src/game/effects/fxSun.cpp rodata=7F7EFF90:10,7F7EFFE4 -O3 -mps-float -ffast-math -mfast-cast joined
+7F58BD50 7F58E30C src/game/effects/fxTwister.cpp rodata=7F7EFFE8:33,7F7F0080,7F7F007C,7F7F00B4:2,7F7F00A4,7F7F0268,7F7F0284:7,7F7F02A0:2,7F7F0084 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F58E30C 7F592D3C src/game/effects/fxWater.cpp rodata=7F7F02E0:31,7F7F038C,7F7F0388,7F7F0390:12,7F7F03E4:2,7F7F03D4,7F7F0800,7F7F07E8,7F7F07B8:2,7F7F0814,7F7F0820,7F7F0834 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F592D3C 7F594A2C src/game/effects/fxWaterfallSpray.cpp rodata=7F7F0868:18,7F7F0A70 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F594A2C 7F5962D8 src/game/effects/fxWaterWake.cpp rodata=7F7F0A88:19,7F7F0CCC:2,7F7F0BA8:6,7F7F0CB4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed static_init=RS_fxWaterWakeStaticInit
+7F5962D8 7F598CE8 src/game/effects/fxWorld.cpp rodata=7F7F0CD8:75,7F7F0E5C:5,7F7F0E70:30,7F7F0E2C:2,7F7F0EF4:4,7F7F1058,7F7F1020,7F7F1064:5,7F7F1078:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F598CE8 7F5998C4 src/game/particles/PDLDomains.cpp rodata=7F7F1090:7,7F7F10D0,7F7F10F4,7F7F10E0,7F7F1134,7F7F1108,7F7F1180:3,7F7F1190,7F7F118C,7F7F1194:2,7F7F11B4:2,7F7F11C8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5998C4 7F59AB40 src/game/particles/PDLManager.cpp rodata=7F7F1268:2 -O3 -mps-float -ffast-math -mfast-cast -fno-static-dtors -frtti joined=placed static_init=RS_pdlManagerStaticInit
+7F59AB40 7F59D994 src/game/particles/PDLSystem.cpp rodata=7F7F12A8:16,7F7F13A8,7F7F14D0:5,7F7F14E8:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F59D994 7F59DEC0 src/game/hud/hudMain.cpp rodata=7F7F1610:3 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_hudStaticInit
+7F59DEC0 7F59EBF8 src/game/hud/uiGameMain.cpp rodata=7F7F1620:17,7F7F1688:6 -O3 -mps-float -ffast-math -mfast-cast joined
+7F59EBF8 7F59F484 src/game/hud/uiGameBlooming.cpp rodata=7F7F16A8:2,7F7F16CC -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F59F484 7F5A4468 src/game/hud/uiGameRadar.cpp rodata=7F7F16D0:2,7F7F16EC:4,7F7F1700:77,7F7F18AC,7F7F18A0:2,7F7F18B0:8,7F7F1908:3,7F7F1934:18,7F7F19AC:14,7F7F19F8,7F7F19E8:3,7F7F19E4,7F7F19F4,7F7F19FC:5,7F7F16D8:2,7F7F1A4C:4,7F7F1AA0:3,7F7F1C08:2,7F7F1C1C:11 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-static-dtors joined static_init=RS_radarsStaticInit
+7F5A4468 7F5AA898 src/game/hud/uiGameContext.cpp rodata=7F7F1F1C:13,7F7F1F68:11,7F7F1FB0:38,7F7F2060:18,7F7F1EC4,7F7F2048,7F7F20F0,7F7F2334,7F7F2340:2,7F7F2358:4,7F7F1FAC,7F7F2368:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-static-dtors joined=placed static_init=RS_hintsStaticInit
+7F5AA898 7F5AC6AC src/game/hud/uiGameSecondary.cpp rodata=7F7F2420:15,7F7F24E4:4,7F7F2508:12,7F7F24E0,7F7F25C8,7F7F25D0:16,7F7F24F4:4,7F7F25CC,7F7F2710 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-static-dtors joined=placed static_init=RS_crosshairsStaticInit
+7F5AC6AC 7F5ADA7C src/game/hud/uiGameCounters.cpp rodata=7F7F27FC:29,7F7F27E0,7F7F28B4:2 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_hudTimersStaticInit
+7F5ADA7C 7F5AFB80 src/game/hud/uiGameHealth.cpp rodata=7F7F28F8:60,7F7F2B0C:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-static-dtors joined static_init=RS_healthDisplaysStaticInit
+7F5AFB80 7F5B2D90 src/game/hud/uiGameTargetingComputer.cpp rodata=7F7F32F8:43,7F7F3448:6,7F7F35F4:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-static-dtors joined static_init=RS_targetDisplaysStaticInit
+7F5B2D90 7F5B65BC src/game/hud/uiGameTargeting.cpp rodata=7F7F3734:22,7F7F37AC:3,7F7F37B8:29,7F7F3928:5 -O3 -mps-float -ffast-math -mfast-cast -fno-static-dtors joined=placed static_init=RS_targetCompStaticInit
+7F5B65BC 7F5BA520 src/game/hud/uiGameCommCross.cpp rodata=7F7F3AA4:10,7F7F3AD8:19,7F7F3A98,7F7F3B4C,7F7F3C30:2,7F7F3C40 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-static-dtors joined static_init=RS_commandCrossesStaticInit
+7F5BA520 7F5BEF00 src/game/hud/uiGamePause.cpp rodata=7F7F3ED0:21,7F7F3F84:2,7F7F3F74,7F7F3FA4:11,7F7F4008:10,7F7F4038,7F7F4030:2,7F7F403C:10,7F7F4068:2,7F7F4064,7F7F4070:3,7F7F409C:53,7F7F4258:3,7F7F4248,7F7F4394:4,7F7F3FE4 -O3 -mps-float -ffast-math -mfast-cast -fno-builtin joined static_init=RS_pauseStaticInit
+7F5BEF00 7F5BFD48 src/game/hud/uiSubtitles.cpp rodata=7F7F43F8:15,7F7F43A8,7F7F44A8:2,7F7F43DE -O3 -mps-float -ffast-math -mfast-cast -frtti joined static_init=RS_captionsStaticInit
+7F5BFD48 7F5C08C0 src/game/audio/events_services.cpp rodata=7F7F44B8:3 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5C08C0 7F5C0EFC src/game/audio/eventManager.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F5C0EFC 7F5C2640 src/game/audio/audio.cpp rodata=7F7F45F4:38,7F7F47AC:12,7F7F4774,7F7F49D8:3 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_levelSoundsStaticInit
+7F5C2640 7F5C2ED0 src/game/audio/audioServices.cpp rodata=7F7F4A00:8,7F7F4A54:7 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5C2ED0 7F5C320C src/game/audio/audioSongs.cpp rodata=7F7F4A7C:2,7F7F4AD8,7F7F4B18:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5C320C 7F5C32A8 src/game/audio/audioLevel.cpp rodata=7F7F4B88:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5C32A8 7F5C39E0 src/game/audio/audioGroupStack.cpp rodata=7F7F4BD0 bss=7F867880:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5C39E0 7F5C45C8 src/game/audio/audioSDM.cpp rodata=7F7F4C10:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5C45C8 7F5C4A98 src/game/audio/audioSongData.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F5C4A98 7F5C526C src/game/audio/audioAtmos.cpp rodata=7F7F4CA0:6,7F7F4DC4:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F5C526C 7F5C5B70 src/game/audio/audioEmitters.cpp -O3 -mps-float -ffast-math -mfast-cast joined=placed static_init=RS_soundEmitterPoolStaticInit
+7F5C5B70 7F5C5F58 src/game/audio/audioListener.cpp rodata=7F7F5004:6,7F7F511C:4 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5C5F58 7F5C77EC src/game/audio/audioPortals.cpp rodata=7F7F52BC:7,7F7F5368:100 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F5C77EC 7F5C965C src/game/audio/audioPause.cpp rodata=7F7F636C:32,7F7F6A38:2,7F7F6AC0:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-static-dtors joined static_init=RS_pausableSoundsStaticInit
+7F5C965C 7F5C98F4 src/game/audio/audioSimple.cpp -O3 -mps-float -ffast-math -mfast-cast joined
+7F5C98F4 7F5CB0D8 src/game/audio/audio_Music.cpp rodata=7F7F6B08:4,7F7F6B1C,7F7F6B18,7F7F6B58:4,7F7F6B6C:2,7F7F6B7C:2 -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F5CB0D8 7F5CCE40 src/game/audio/audioEvents.cpp rodata=7F7F6C70:8,7F7F6CAC:3,7F7F6C94:2,7F7F6CB8,7F7F78FC:7 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F5CCE40 7F5CD308 src/game/audio/audioGallery.cpp rodata=7F7F7C60:4,7F7F7D10 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F5CD308 7F5CEB00 src/game/menus/frontendObject.cpp rodata=7F7F9448:22,7F7F96F8:12,7F7F9DA4:5,7F7F9E08,7F7F9DEC,7F7F9E68:15 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5CEB00 7F5CEE24 src/game/menus/frontendCore_Data.cpp rodata=7F7F9EA8:13 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F5CEE24 7F5E629C src/game/menus/frontendCore_OrthoStateManager.cpp rodata=7F7FA2B0:105,7F7FA8F8:7,7F7FA938:27,7F7FB370:130,7F7FB7A0:113,7F7FB790,7F7FC6EC:71,7F7FCE38:61,7F7FCC6C,7F7FD57C:19,7F7FD9E4:6,7F7FDA78:61,7F7FDD80:156,7F7FE778,7F7FE774,7F7FE77C:59,7F7FEB28:119,7F7FA204,7F7FF200:100,7F7FF9C4,7F7FA8D4:2,7F7FA918:2,7F7FF7D8,7F7FF92C:3,7F7FF8F4:2,7F7FF998,7F7FDD7C,7F7FF9D4:6,7F7FFA18:14 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F5E629C 7F5E6588 src/game/menus/frontendCore_CoopStateManager.cpp rodata=7F7FFAC0:3,7F7FFB3C -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5E6588 7F5E6864 src/game/menus/frontendCore_CampainStateManager.cpp rodata=7F7FFBF8:3,7F7FFCC8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5E6864 7F5E6A7C src/game/menus/frontendCore_CreditsStateManager.cpp rodata=7F7FFCD0:3,7F7FFD68:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5E6A7C 7F5E6C84 src/game/menus/frontendCore_IntroStateManager.cpp rodata=7F7FFEA0:3,7F7FFF6C:4 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5E6C84 7F5EB718 src/game/menus/frontendKnickKnacks.cpp rodata=7F800038:4,7F80005C:10,7F800090:14,7F8000D4:7,7F8000D0,7F8000F0:54,7F800418:9,7F80066C,7F800668,7F800670:143,7F800030,7F800048,7F800408,7F8013E4,7F801474:7,7F801494,7F801490,7F801498:20 -O3 -mps-float -ffast-math -mfast-cast -frtti joined=placed
+7F5EB718 7F5EC190 src/game/menus/frontendWipe.cpp rodata=7F801508:6,7F801570:15 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F5EC190 7F5EFC8C src/game/menus/frontend_LevelSelect.cpp rodata=7F8015CC:7,7F8015F8:14,7F801928:33,7F8019E8:4,7F801B58:2,7F80168C:34,7F8019D0,7F801B04,7F801B2C,7F801B14,7F801B60:21 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5EFC8C 7F5F2954 src/game/menus/frontend_LevelSelect_Projector.cpp rodata=7F801BB8:54,7F801F84:2,7F801F5C:2,7F801FC4:2,7F802008:6,7F802034:6 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined static_init=RS_screenNoiseStaticInit
+7F5F2954 7F5F2CB0 src/game/menus/frontend_LevelSelect_Pilots.cpp rodata=7F8020A8,7F802224:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5F2CB0 7F5F3A80 src/game/menus/frontend_LevelSelect_Crafts.cpp rodata=7F802250:48,7F802460:2 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5F3A80 7F5F5610 src/game/menus/frontend_LevelSelect_Text.cpp rodata=7F80288C,7F802810:27,7F80289C:15,7F80296C:38,7F802914:6,7F802A28:2,7F802A70:9 -O3 -mps-float -ffast-math -mfast-cast joined static_init=RS_buttonPicturesStaticInit
+7F5F5610 7F5F644C src/game/menus/frontend_LevelSelect_Anims.cpp rodata=7F802ADC:2,7F802AF4:5,7F802B6C:3,7F802AE4,7F8030DC:2,7F80312C,7F803124,7F803108,7F803144:2,7F8031A4:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined=placed
+7F5F644C 7F5F7274 src/game/movie/VIDAsyncDvdStream.cpp rodata=7F8031B0:2,7F803250 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5F7274 7F5F7F68 src/game/movie/VIDAsyncDvdStreamDivX.cpp rodata=7F8032F8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5F7F68 7F5F8B44 src/game/movie/VIDAsyncDvdStreamTHP.cpp rodata=7F803318,7F8033E8,7F8033D0 -O3 -mps-float -ffast-math -mfast-cast -frtti -fno-implement-inlines joined
+7F5F8B44 7F5F92C4 src/game/movie/VIDPlayer.cpp rodata=7F803418:3,7F803434,7F803450,7F803468:3 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F5F92C4 7F5F9CA4 src/game/movie/VIDManager.cpp -O3 -mps-float -ffast-math -mfast-cast joined=placed
+7F5F9CA4 7F5FA770 src/game/movie/VIDAudio.cpp rodata=7F803478:12 -O3 -mps-float -ffast-math -mfast-cast -frtti joined
+7F5FA770 7F5FC524 src/game/arcade/legacy_STUBS.cpp rodata=7F8034F0:9,7F803524,7F803514,7F803530:30 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5FC524 7F5FD5E8 src/game/arcade/legacyVideo.cpp rodata=7F8035E8:28 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5FD5E8 7F5FDD58 src/game/arcade/legacyAudio.cpp rodata=7F803C2C,7F803C30:8 -O3 -mps-float -ffast-math -mfast-cast joined
+7F5FDD58 7F5FE090 src/divx/M4Vid.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F5FE090 7F602084 src/divx/M4Decoder.cpp rodata=7F803F00:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F602084 7F602514 src/divx/M4Image.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 -fno-builtin joined
+7F602514 7F60401C src/divx/M4BitstreamParser.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F60401C 7F60513C src/divx/M4VlcDecoder.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 -fno-builtin joined
+7F60513C 7F605320 src/divx/vaud.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F605320 7F609008 src/asm/divx_blocks.s
+7F609008 7F60921C src/divx/M4Memory.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F60921C 7F6096CC src/divx/VAUDDecoder.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F6096CC 7F609FC8 src/divx/VAUDMemory.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 -fno-builtin joined
+7F609FC8 7F60A214 src/divx/VAUDBitstream.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F60A214 7F60BC70 src/divx/block.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F60BC70 7F60D0C0 src/divx/codebook.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F60D0C0 7F60DDB0 src/divx/info.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F60E0B8 7F60E850 src/divx/mdct.cpp rodata=7F8045F0:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F60E850 7F60ED38 src/divx/window.cpp rodata=7F804618:3 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F60ED38 7F610388 src/divx/sharedbook.cpp rodata=7F804630:5 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F610388 7F6106AC src/divx/lookup.cpp rodata=7F804658:11 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F610A44 7F611B10 src/divx/mapping0.cpp rodata=7F8046B0 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F611B10 7F612F3C src/divx/res0.cpp rodata=7F8046B8:2 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F612F3C 7F613F20 src/divx/floor0.cpp rodata=7F8046C8:15 -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F613F20 7F6154FC src/divx/floor1.cpp -O3 -mps-float -ffast-math -mfast-cast -frtti -O0 joined
+7F6154FC 7F615EFC src/asm/vorbis_mdct.s
+7F615EFC 7F61628C src/asm/vorbis_bits.s
+7F61628C 7F6178AC src/arcade/starwars.c data=7F686478 sdata2=800A3FA8,800A3FAC,800A3FB0,800A3FB4,800A3FB8 mwcc=2.0
+7F6178AC 7F619070 src/arcade/empire.c data=7F6864F8 sdata2=800A3FC0,800A3FC4,800A3FC8,800A3FCC,800A3FD0 bss=7F86BE50 mwcc=2.0
+7F619070 7F61A898 src/arcade/jedi.c mwcc=2.0
+7F61A898 7F61BE20 src/arcade/m6809.c data=7F686578 mwcc=2.0
+7F62378C 7F623828 src/arcade/memory6809.c mwcc=2.0
+7F623828 7F624030 src/arcade/m6502.c data=7F6865E8 mwcc=2.0
+7F626E14 7F627F68 src/arcade/pokey.c data=7F686688 sdata2=800A3FD8,800A3FE0,800A3FE8,800A3FF0,800A3FF8,800A4000 mwcc=2.0
+7F62CDE4 7F63434C src/thp/THPDec.c rodata=80043CD8 sdata2=800A3C18,800A3C20,800A3C24,800A3C28,800A3C2C,800A3C30 bss=8006F960 mwcc=1.2.5n
+7F63434C 7F6356C4 src/gx/GXInit.c data=8004A7E0 sdata2=800A3C3C,800A3C40,800A3C44,800A3C48,800A3C4C,800A3C50,800A3C54,800A3C58 sbss=800A2668 bss=8006FA90 mwcc=1.2.5n
+7F6356C4 7F636358 src/gx/GXFifo.c mwcc=1.2.5n
+7F636358 7F637768 src/gx/GXAttr.c data=8004AA20 mwcc=1.2.5n
+7F637768 7F638140 src/gx/GXMisc.c data=8004AC98 mwcc=1.2.5n
+7F638140 7F63847C src/gx/GXGeometry.c mwcc=1.2.5n
+7F63847C 7F6390A8 src/gx/GXFrameBuf.c sdata2=800A3C60,800A3C68 mwcc=1.2.5n
+7F6390A8 7F639714 src/gx/GXLight.c data=8004B010 sdata2=800A3C70,800A3C74,800A3C78,800A3C7C,800A3C80,800A3C84,800A3C88,800A3C8C,800A3C90,800A3C94,800A3C98,800A3C9C mwcc=1.2.5n
+7F639714 7F63AE54 src/gx/GXTexture.c data=8004B030 sdata2=800A3CB8,800A3CC0,800A3CC8,800A3CCC,800A3CD0,800A3CD4,800A3CD8,800A3CDC,800A3CE0,800A3CE4,800A3CE8 mwcc=1.2.5n
+7F63AE54 7F63B3D8 src/gx/GXBump.c sdata2=800A3CF0 mwcc=1.2.5n -inline off
+7F63B3D8 7F63BB3C src/gx/GXTev.c data=8004B348 mwcc=1.2.5n
+7F63BB3C 7F63C184 src/gx/GXPixel.c sdata2=800A3D08,800A3D0C,800A3D10,800A3D18,800A3D20,800A3D28,800A3D30,800A3D38 mwcc=1.2.5n
+7F63C184 7F63C390 src/gx/GXDisplayList.c bss=800700C0 mwcc=1.2.5n
+7F63C390 7F63C9AC src/gx/GXTransform.c sdata2=800A3D68,800A3D70,800A3D74,800A3D78,800A3D6C mwcc=1.2.5n
+7F63C9AC 7F63D3AC src/gx/GXPerf.c data=8004B3E0 mwcc=1.2.5n
+7F63D3AC 7F63E660 src/card/CARDBios.c bss=80070698 mwcc=1.2.5n
+7F63E660 7F63EA64 src/card/CARDBlock.c mwcc=1.2.5n
+7F63EA64 7F63ECC8 src/card/CARDDir.c mwcc=1.2.5n
+7F63ECC8 7F63FC30 src/card/CARDCheck.c mwcc=1.2.5n
+7F63FC30 7F6406F0 src/card/CARDMount.c mwcc=1.2.5n
+7F6406F0 7F640EE0 src/card/CARDFormat.c mwcc=1.2.5n
+7F640EE0 7F6414CC src/card/CARDOpen.c mwcc=1.2.5n
+7F6414CC 7F641864 src/card/CARDCreate.c mwcc=1.2.5n
+7F641864 7F641CD8 src/card/CARDRead.c mwcc=1.2.5n
+7F641CD8 7F642054 src/card/CARDWrite.c mwcc=1.2.5n
+7F642054 7F642250 src/card/CARDDelete.c mwcc=1.2.5n
+7F642250 7F642718 src/card/CARDStat.c mwcc=1.2.5n
+7F642718 7F643978 src/card/CARDUnlock.c mwcc=1.2.5n
+7F643978 7F643BF8 src/card/CARDRdwr.c mwcc=1.2.5n
+7F643BF8 7F643EAC src/musyx/seq_api.c mwcc=1.3.2
+7F643EAC 7F64465C src/musyx/snd_synthapi.c sdata2=800A3D80,800A3D84,800A3D88,800A3D90 mwcc=1.3.2
+7F64465C 7F648E18 src/musyx/stream.c sdata2=800A3D98,800A3DA0,800A3DA8 mwcc=1.3.2
+7F648E18 7F64AB1C src/musyx/synthdata.c mwcc=1.3.2
+7F64AB1C 7F64FA04 src/musyx/synthmacros.c data=8004B9C0 sdata2=800A3DB0,800A3DB4,800A3DB8,800A3DC0,800A3DC8,800A3DD0,800A3DD4 mwcc=1.3.2
+7F6517E4 7F651FA4 src/musyx/synth_adsr.c sdata2=800A3DE4,800A3DD8,800A3DE0,800A3DE8,800A3DF0,800A3DF8 mwcc=1.3.2
+7F651FA4 7F652C00 src/musyx/synth_vsamples.c mwcc=1.3.2
+7F652C00 7F6537F0 src/musyx/s_data.c mwcc=1.3.2
+7F6537F0 7F655E30 src/musyx/snd3d.c sdata2=800A3E00,800A3E04,800A3E08,800A3E10,800A3E18,800A3E1C,800A3E20,800A3E24,800A3E28,800A3E34,800A3E40,800A3E38,800A3E3C,800A3E30,800A3E44,800A3E48,800A3E4C mwcc=1.3.2
+7F655E30 7F655F7C src/musyx/snd_init.c mwcc=1.3.2
+7F655F7C 7F65633C src/musyx/snd_math.c sdata2=800A3E50,800A3E58,800A3E60,800A3E68 mwcc=1.3.2
+7F65864C 7F658798 src/musyx/snd_service.c mwcc=1.3.2
+7F6588C0 7F658920 src/musyx/snd_service_2.c mwcc=1.3.2
+7F658920 7F6599B4 src/musyx/hardware.c sdata2=800A3E78,800A3E7C,800A3E80,800A3E84,800A3E88,800A3E8C,800A3E90,800A3E98,800A3E9C mwcc=1.3.2
+7F6599B4 7F65A6E0 src/musyx/hw_aramdma.c mwcc=1.3.2
+7F65A6E0 7F65ABA8 src/musyx/hw_dolphin.c mwcc=1.3.2
+7F65ABA8 7F65AC34 src/musyx/hw_memory.c mwcc=1.3.2
+7F65AC34 7F65ACF4 src/musyx/reverb_fx.c mwcc=1.3.2
+7F65ACF4 7F65B200 src/musyx/reverb.c data=8004EA60 sdata2=800A3EA0,800A3EA4,800A3EA8,800A3EAC,800A3EB0,800A3EB4,800A3EB8,800A3EC0,800A3EC4,800A3EC8 mwcc=1.3.2
+7F65B890 7F65BA2C src/musyx/reverb_2.c sdata2=800A3EA0,800A3EE8,800A3EA4 mwcc=1.3.2
+7F65BA2C 7F65F9F8 src/musyx/seq.c data=8004EA80 sdata2=800A3EF0,800A3EF4,800A3EF8,800A3F00,800A3F08 mwcc=1.3.2
+7F663308 7F663428 src/musyx/synth_ac.c sdata2=800A3F50,800A3F58,800A3F60 mwcc=1.3.2
+7F663428 7F6669B8 src/musyx/hw_dspctrl.c mwcc=1.3.2
+80020034 8002007C src/os/os_80020034.c mwcc=1.2.5n
+80020A04 80020A34 src/os/OS_2.c mwcc=1.2.5n
+80020B28 80020BBC src/os/OS_3.c mwcc=1.2.5n
+80022F6C 8002373C src/os/os_80022F6C.c mwcc=1.2.5n
+800237A4 80023A7C src/os/os_800237A4.c mwcc=1.2.5n
+80023A7C 80023B30 src/os/os_80023A7C.c mwcc=1.2.5n
+80023D60 80023FAC src/os/OSMutex.c mwcc=1.2.5n
+80023FBC 80024328 src/os/os_80023FBC.c bss=8006E0A0 mwcc=1.2.5n
+8002441C 8002474C src/os/os_8002441C.c mwcc=1.2.5n
+8002474C 80024AF8 src/os/os_8002474C.c mwcc=1.2.5n
+80025808 80025930 src/os/OSSemaphore.c mwcc=1.2.5n
+80027198 80027208 src/db/db.c data=80048E50 mwcc=1.2.5n
+80027218 80027284 src/db/db_2.c mwcc=1.2.5n
+8002A65C 8002A854 src/dvd/dvd_8002A65C.c mwcc=1.2.5n
+8002A854 8002A9EC src/dvd/dvd_8002A854.c mwcc=1.2.5n -inline off
+8002AB14 8002AD54 src/dvd/dvd_8002AB14.c data=800499B8 sdata=800A1410 mwcc=1.2.5n
+8002D90C 8002DB50 src/pad/PADClamp.c rodata=80043CC8 mwcc=1.2.5n
+8002F51C 8002F69C src/dsp/dsp.c data=80049E50 sdata=800A1BC8 mwcc=1.2.5n
+8002F6EC 8002FF70 src/dsp/dsp_8002F6EC.c data=80049ED0 mwcc=1.2.5n
+8002FF70 80031A20 src/ar/ar.c mwcc=1.2.5n
+80031A20 80031DBC src/ar/ar_80031A20.c mwcc=1.2.5n
+80031DBC 80032464 src/ai/ai.c mwcc=1.2.5n
+8003407C 80034650 src/exi/exi_8003407C.c mwcc=1.2.5n
+80035EB0 80035FB8 src/si/si_80035EB0.c data=8004A310 mwcc=1.2.5n
+80035FB8 80036218 src/gba/GBA.c mwcc=1.2.5n
+80037250 8003731C src/gba/gba_80037250.c mwcc=1.2.5n
+8003731C 800373E0 src/gba/gba_8003731C.c mwcc=1.2.5n
+800373E0 80037718 src/gba/gba_800373E0.c mwcc=1.2.5n
+80037718 80037980 src/gba/gba_80037718.c mwcc=1.2.5n
+80037980 800379A8 src/amcstubs/amcstubs_80037980.c mwcc=1.2.5n
+800413E0 80041E60 src/exi2/debugger_driver.c mwcc=1.2.5n

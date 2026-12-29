@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unused features - Rebel Strike decomp</title>
+<meta name="description" content="Stormtrooper lines, a gallery picture and a ring of fire: things left in Rebel Strike that the game never shows.">
+<meta property="og:title" content="Rebel Strike decomp: unused features">
+<meta property="og:description" content="Stormtrooper lines, a gallery picture and a ring of fire: things left in Rebel Strike that the game never shows.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#e65a30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2317191b'/%3E%3Cpath fill='%23dfe3e3' d='M4 4h14v9H4zM4 15h6v13H4zM20 4h8v5h-8zM12 23h16v5H12z'/%3E%3Cpath fill='%23e65a30' d='M20 11h8v10H12v-6h8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700&family=Saira:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="./">Rebel Strike decomp</a>
+  <a href="./#map">Map</a>
+  <a href="./#matching">Matching</a>
+  <a href="./#build">Build</a>
+  <a href="./#docs">Docs</a>
+  <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp">GitHub</a>
+</nav>
+
+<nav class="cats" aria-label="Research">
+  <a href="research.html">Research</a>
+  <a href="ai.html">AI behavior</a>
+  <a href="bugs.html">Bugs</a>
+  <a href="unused.html" aria-current="page">Unused features</a>
+  <a href="ships.html">Ships and vehicles</a>
+  <a href="rogue-leader.html">Versus Rogue Leader</a>
+</nav>
+
+<main>
+<div class="top">
+  <h1>Left in, never used</h1>
+  <p>Things that are finished or half finished in the program, but that the game never shows.</p>
+</div>
+
+<section class="band hull">
+  <div class="in">
+    <ul class="bugs">
+      <li><h3>Stormtrooper lines nobody hears</h3><div><p>Stormtroopers pick what they say from two lists. Each has a second version, with 13 lines that these lists don&#39;t use, but the switch between them is always off.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/audio/audioVoice.cpp#L29">RS_speechPlayForCharacter</a></p></div></li>
+      <li><h3>The last picture of the gallery</h3><div><p>The list of gallery pictures ends with a fourth one of the Y-wing. The file is on the disc, but the gallery stops one picture early.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/menus/frontendKnickKnacks.cpp#L1199">frontendKnickKnacks.cpp</a></p></div></li>
+      <li><h3>A ring of fire</h3><div><p>A finished explosion that throws 12 to 16 bursts of fire up and outwards in a circle. No effect in the game uses it.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/effects/fxExplosion.cpp#L1392">RS_fxSpawnFireBurstRing</a></p></div></li>
+      <li><h3>Smoke behind flying debris</h3><div><p>Pieces of debris can trail fire. They have settings for a trail of smoke as well, and the game even rolls the dice for it, but then makes nothing.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/effects/fxDebris.cpp#L1049">fxDebris.cpp</a></p></div></li>
+      <li><h3>A flicker in the level select</h3><div><p>The projector works out a random flash in every frame. The part that draws it never looks at the result.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/menus/frontend_LevelSelect_Projector.cpp#L304">frontend_LevelSelect_Projector.cpp</a></p></div></li>
+      <li><h3>An arrow on the radar</h3><div><p>The mark for your goal can be drawn as a small arrow that points at it. Nothing ever turns that on.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/hud/hud.h#L114">Radar</a></p></div></li>
+      <li><h3>Sound in the shape of a ring</h3><div><p>Level designers could give a sound a box to play in, or a ring. The ring has its own class, but it never makes a sound.</p><p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/audio/sound_emitter.h#L19">SOUND_AREA_DONUT</a></p></div></li>
+    </ul>
+    <div class="note">
+      <h3>A Game Boy Advance as a second screen</h3>
+      <p>This one isn't unused, only easy to miss. The game looks for a Game Boy Advance in controller ports three and four, one for each player, and sends it a small program. It then shows the orders for your wingmen, and you give them from there. The code for it is complete, but we haven't tried it with a real one.</p>
+      <p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/hud/uiGameCommCross.cpp#L1142">RS_commandCrossUpdateGba</a> and <a href="https://github.com/MistakenMuffins/RebelStrike_Decomp/blob/0e8fb52/src/game/system/gbaLink.cpp#L35">RS_gbaLinkStateMachine</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <h2>Rebel Strike decomp</h2>
+  <p>A fan project, not affiliated with or approved by Lucasfilm, Disney, Nintendo or Factor 5. All names and trademarks belong to their owners.</p>
+  <p><a href="https://github.com/MistakenMuffins/RebelStrike_Decomp">Source on GitHub</a></p>
+</footer>
+</body>
+</html>

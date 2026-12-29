@@ -1,0 +1,188 @@
+# Files that are left out of the public repository: one name on each line, whatever folder they are in, one file with its path, or a whole folder with its path.
+# A second name on a line: the public header that has as much of it as the game needs, in its place.
+#
+# They are our source for the parts of the game that come from GCC's runtime library: divisions and shifts of 64-bit numbers, dynamic_cast, and the start and the end of
+# a C++ program. They follow the published source of that library closely, and it is under the GNU GPL (with an exception for programs that are linked with it), not
+# under the license of this project. So they are not published here.
+#
+# _savegpr.s and _restgpr.s save and load the registers of a function that uses many of them. We don't know for certain whose they are: they stand right behind GCC's
+# last function in the game, but CodeWarrior's library has routines of these names, too. They are left out to be on the safe side.
+#
+# Without them the build takes these functions from your own retail file (tools/split.py), and the result is the same. A source that is missing and does not stand
+# here is an error. tools/left_out.py stops a commit that has one of these files in it.
+libgcc.h
+libgcc_division.h
+terminate.h
+type_info.h
+__ashldi3.cpp
+__ashrdi3.cpp
+__class_type_info__dcast.cpp
+__default_terminate.cpp
+__divdi3.cpp
+__do_global_ctors.cpp
+__dynamic_cast.cpp
+__lshrdi3.cpp
+__main.cpp
+__moddi3.cpp
+__pure_virtual.cpp
+__rtti_class.cpp
+__rtti_si.cpp
+__rtti_user.cpp
+__si_type_info__dcast.cpp
+__terminate.cpp
+__udivdi3.cpp
+__umoddi3.cpp
+__user_type_info__dcast.cpp
+tinfo_classes.cpp
+type_info__dtor.cpp
+type_info__equals.cpp
+_savegpr.s
+_restgpr.s
+
+# Libraries of other companies, which are not ours to publish: Nintendo's Dolphin SDK, the debugger library of SN Systems, the DivX decoder and the sound library MusyX,
+# with their headers. What the game itself calls in MusyX is in include/sound_library.h.
+# src/asm/ has the functions that were hand-written assembly in the original, but for those that certainly are the game's own: they stand in src/game/asm/.
+src/ai/
+src/amcstubs/
+src/ar/
+src/asm/
+src/card/
+src/db/
+src/divx/
+src/dsp/
+src/dvd/
+src/exi/
+src/exi2/
+src/gba/
+src/gx/
+src/libsn/
+src/musyx/
+src/os/
+src/pad/
+src/si/
+src/thp/
+src/vi/
+amc_stubs.h
+card_bios.h
+card_block.h
+card_private.h
+card_system.h
+console_registers.h
+db_private.h
+debugger_exi2.h
+debugger_messages.h
+display_list_memory.h
+divx_inline.h
+divx_packet_reader.h
+dsp_registers.h
+dvd_files.h
+dvd_private.h
+exi.h
+exi_private.h
+gba_key.h
+gba_private.h
+graphics_reset.h
+gx_init.h
+gx_pairs.h
+gx_private.h
+musyx.h
+musyx_data.h
+musyx_hardware.h
+musyx_s3d.h
+musyx_seq.h
+musyx_stream.h
+musyx_synth.h
+musyx_virtual_sample.h
+os_clock_variable.h
+os_internal.h
+os_interrupt.h
+os_memory.h
+os_mutex.h
+os_private.h
+os_reset.h
+os_reset_button.h
+os_sram.h
+os_thread_private.h
+os_time_private.h
+pad_clamp.h
+pad_private.h
+pad_reset.h
+si_private.h
+sn_disc.h
+thp_decoder.h
+thp_huffman.h
+thp_idct.h
+thp_private.h
+uart.h
+vi_private.h
+vi_types.h
+vorbis.h
+vorbis_heap.h
+vorbis_ilog.h
+vorbis_ilog2.h
+vorbis_scales.h
+vorbis_window.h
+divx_decoder.h include/movie_library.h
+sn_debugger.h
+ai_private.h include/sound_hardware.h
+ar_private.h include/sound_hardware.h
+card.h include/memory_card_library.h
+divx.h include/movie_library.h
+dolphin.h include/console.h
+dsp_private.h include/sound_hardware.h
+dvd.h include/disc_drive.h
+fast_cast.h include/number_formats.h
+gba.h include/controller_library.h
+graphics_state.h include/graphics_library.h
+gx.h include/graphics_library.h
+library_arguments.h include/stdarg.h
+library_asm.h include/math_asm.h
+locked_cache.h include/console.h
+os_address.h include/console_memory.h
+os_context.h include/console.h
+os_thread.h include/console.h
+pad_library.h include/controller_library.h
+pad_status.h include/controller_library.h
+
+# Functions of CodeWarrior's runtime library, and the two of the C library that SN Systems have put in place of the usual ones.
+__cvt_fp2unsigned.cpp
+__va_arg.c
+src/runtime/calloc.cpp
+src/runtime/free.cpp
+
+# How the C library writes numbers as texts. The library is newlib, but SN Systems have changed this part, and we know of no published source for the functions behind it.
+src/runtime/vfprintf.cpp
+src/runtime/fn_80019AE0.cpp
+src/runtime/fn_80019B3C.cpp
+src/runtime/fn_80019B88.cpp
+src/runtime/fn_80019C04.cpp
+newlib_format.h
+
+# Projections, views and rotations: the projection of a camera, that of a light that shines a texture on things, the matrix of a camera that looks at a place, and the
+# rotation of a matrix as a quaternion. They stand between the game's own functions, but do the same, step by step, as those of Nintendo's SDK.
+src/game/math/light_projections.cpp
+src/game/math/look_at.cpp
+src/game/math/matrix_rotation.cpp
+src/game/math/square_projection.cpp
+
+# Assembly of the game that has calculations of Nintendo's SDK in it, only with other registers: the matrix of a rotation in RS_jointMatrixFromQuat.s and
+# RS_nodeMatrixFromQuat.s, and in fn_800392D8.s, which works out where the nodes of a model are and is never called, a matrix times another one. The others are the parts of
+# that function, with registers of their own, and the constants of all of them.
+src/game/asm/RS_jointMatrixFromQuat.s
+src/game/asm/RS_nodeMatrixFromQuat.s
+src/game/asm/fn_80038C28.s
+src/game/asm/fn_80039280.s
+src/game/asm/fn_800392D8.s
+src/game/asm/fn_80039CA4.s
+src/game/asm/fn_8003A14C.s
+src/game/asm/fn_8003A1AC.s
+src/game/asm/fn_8003A2B4.s
+src/game/asm/fn_8003A414.s
+src/game/asm/fn_8003A55C.s
+
+# The emulator of the three old arcade games: the 6809, the 6502, the sound chips and the machines around them. It was compiled like a library, with another compiler than the
+# game, and we don't know who wrote it. The game's own side of it (src/game/arcade, include/arcade_picture.h) is published.
+src/arcade/
+arcade_interrupts.h
+arcade_machine.h
+arcade_pokey.h
