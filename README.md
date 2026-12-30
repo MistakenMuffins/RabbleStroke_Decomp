@@ -23,9 +23,6 @@ The map counts the game's own code. What is left out on purpose is shown apart a
 
 My mission is to decompile Rebel Strike and give Star Wars fans a clean, usable project to work from.
 
-I do not want money, and I won't be posting donation links or any socials. I am doing this simply for the love of the game
-itself, and out of my own desire to delve deep into its code and understand how it works.
-
 ## Status
 
 - Both programs (`main.dol` and the game code packed inside it) split into assembly and rebuild
